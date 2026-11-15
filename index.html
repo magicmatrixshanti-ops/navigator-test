@@ -96,6 +96,7 @@
 
   .test-access { max-width:980px; margin:18px auto 0; text-align:center; }
   .test-access button { font:inherit; padding:9px 14px; cursor:pointer; border:1px solid #8c6b32; border-radius:8px; background:#f3e8d2; color:#654a20; font-weight:bold; }
+#testWorkspace[hidden] { display:none !important; }
 </style>
 </head>
 <body>
@@ -1413,7 +1414,7 @@ document.getElementById('go').onclick = showRes;
     function testAccessUntil(){ try { return Number(localStorage.getItem(TEST_ACCESS_STORE) || 0); } catch(e) { return 0; } }
     function testAccessOpen(){ return testOwnerAccess() || testAccessUntil() > Date.now(); }
     function testFormatRemaining(){ var ms=Math.max(0,testAccessUntil()-Date.now()); var min=Math.ceil(ms/60000); return min>0?'Осталось примерно '+min+' мин.':'Доступ закрыт.'; }
-    function testRenderAccess(){ var workspace=document.getElementById('testWorkspace'), button=document.getElementById('testAccessButton'), status=document.getElementById('testAccessStatus'), owner=testOwnerAccess(), open=testAccessOpen(); workspace.hidden=!open; button.textContent=open?'🔒 Закрыть тестовый раздел':'🔒 Тест: окружение, события и Dynamics'; status.textContent=owner?'Режим Создателя: тестовый раздел всегда открыт на этом устройстве.':(open?'Тестовый доступ открыт на 1 час. '+testFormatRemaining():'Доступ к тестовому разделу закрыт.'); }
+    function testRenderAccess(){ var workspace=document.getElementById('testWorkspace'), button=document.getElementById('testAccessButton'), status=document.getElementById('testAccessStatus'), owner=testOwnerAccess(), open=testAccessOpen(); workspace.hidden=!open; button.textContent='🔒 Тест: окружение, события и Dynamics'; status.textContent='Доступ по паролю'; }
     document.getElementById('testAccessButton').onclick=function(){ if(testAccessOpen()){ if(testOwnerAccess()){ alert('В режиме Создателя тестовый раздел всегда открыт на этом устройстве.'); return; } try{localStorage.removeItem(TEST_ACCESS_STORE);}catch(e){} testRenderAccess(); return; } var word=window.prompt('Введите кодовое слово для тестового раздела:',''); if(String(word||'').trim().toLowerCase()!=='джокер'){ alert('Кодовое слово не подошло.'); return; } try{localStorage.setItem(TEST_ACCESS_STORE,String(Date.now()+TEST_ACCESS_MS));}catch(e){} testRenderAccess(); };
     testSave(); testRender(); testRenderAccess();
 const matrix3d8dBtn = document.getElementById('matrix3d8dBtn');
