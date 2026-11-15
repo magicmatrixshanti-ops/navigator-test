@@ -1086,7 +1086,7 @@ function showRes() {
     if(!isMaster()){ // кабинет закрыт паролем — для участников кнопка не работает
       var p=prompt('Кабинет мастера.\nВведите пароль:');
       if(p===null) return;
-      if(String(p).trim()!=='шанти'){ alert('Неверный пароль'); return; }
+      if(String(p).trim()!=='создатель'){ alert('Неверный пароль'); return; }
       try{ localStorage.setItem(LS,'1'); }catch(e){}
     }
     mode=(mode==='dates')?'dates':'cards';
