@@ -442,8 +442,8 @@
   var master = false;
   try { master = !!localStorage.getItem('matr_test_master') || !!localStorage.getItem('matr_test_master_date'); } catch(e){}
   var entered = null;
-  try { entered = localStorage.getItem('matr_gate'); } catch(e){}
-  if (true) return; // тестовый адрес: основной Навигатор открыт; новый тестовый раздел защищён отдельной кнопкой // на своём ПК и у мастера вход не спрашивается; участники входят только в окна
+  try { entered = localStorage.getItem('matr_test_gate'); } catch(e){}
+  if (!force && (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || master)) return; // тестовый адрес: на своём ПК и в режиме Создателя вход не спрашиваем
   var d = msk(), dk = dkey(d), nextDate = new Date(d.getTime());
   nextDate.setDate(nextDate.getDate() + 1);
   var nextDk = dkey(nextDate), eveningNext = d.getHours() >= 22 && d.getHours() < 23;
@@ -469,7 +469,7 @@
     var h = d.getHours();
     if (!win(d)) { msg.textContent = 'Окно входа: 9:00–10:00 и 21:00–22:00 — код текущего дня; 22:00–23:00 — код следующего дня по Москве.'; return; }
     if (norm(v) !== norm(word)) { msg.textContent = 'Кодовое слово не подошло. Проверьте чат.'; return; }
-    try { localStorage.setItem('matr_gate', accessKey); } catch(e){}
+    try { localStorage.setItem('matr_test_gate', accessKey); } catch(e){}
     ov.parentNode.removeChild(ov);
   }
   setTimeout(function(){
