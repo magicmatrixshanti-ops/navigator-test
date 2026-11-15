@@ -43,9 +43,7 @@
   .pc .mid.sm { font-size: 30px; }
   .pc .cor.sm { font-size: 12px; }
    .pc.jok { color: #7a5c2e; font-style: italic; font-size: 16px; text-align: center; padding: 8px; font-family: Georgia, serif; }
-  .pc.img.jok { width: 174px; height: 130px; }
-  .test-access { max-width:980px; margin:18px auto 0; text-align:center; }
-  .test-access button { font:inherit; padding:9px 14px; cursor:pointer; border:1px solid #8c6b32; border-radius:8px; background:#f3e8d2; color:#654a20; font-weight:bold; }
+   .pc.img.jok { width: 174px; height: 130px; }
   .pc.img { padding: 0; overflow: hidden; background: #f7f2ea; }
    .pc.img img { width: 100%; height: 100%; object-fit: cover; display: block; }
    .pc.img.jok img { object-fit: contain; }
@@ -95,6 +93,9 @@
      .formula { font-size: 14px; }
      .local-workspace { grid-template-columns:1fr; }.local-workspace .wide { grid-column:auto; }
   }
+
+  .test-access { max-width:980px; margin:18px auto 0; text-align:center; }
+  .test-access button { font:inherit; padding:9px 14px; cursor:pointer; border:1px solid #8c6b32; border-radius:8px; background:#f3e8d2; color:#654a20; font-weight:bold; }
 </style>
 </head>
 <body>
@@ -438,10 +439,10 @@
   function dkey(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   var force = location.hash === '#вход'; // тест входа даже для мастера
   var master = false;
-  try { master = !!localStorage.getItem('matr_master') || !!localStorage.getItem('matr_master_date'); } catch(e){}
+  try { master = !!localStorage.getItem('matr_test_master') || !!localStorage.getItem('matr_test_master_date'); } catch(e){}
   var entered = null;
   try { entered = localStorage.getItem('matr_gate'); } catch(e){}
-   if (true) return; // тестовый адрес: доступ к тестовому разделу задаёт отдельная кнопка
+  if (true) return; // тестовый адрес: основной Навигатор открыт; новый тестовый раздел защищён отдельной кнопкой // на своём ПК и у мастера вход не спрашивается; участники входят только в окна
   var d = msk(), dk = dkey(d), nextDate = new Date(d.getTime());
   nextDate.setDate(nextDate.getDate() + 1);
   var nextDk = dkey(nextDate), eveningNext = d.getHours() >= 22 && d.getHours() < 23;
@@ -462,7 +463,7 @@
   function tryOpen(){
     var v = (document.getElementById('gateIn').value || '').trim().toLowerCase();
     var msg = document.getElementById('gateMsg');
-    if (norm(v) === 'создатель') { try { localStorage.setItem('matr_master','1'); localStorage.setItem('matr_master_date', dk); } catch(e){} ov.parentNode.removeChild(ov); return; } // слово мастера — вход всегда и везде
+    if (norm(v) === 'создатель') { try { localStorage.setItem('matr_test_master','1'); localStorage.setItem('matr_test_master_date', dk); } catch(e){} ov.parentNode.removeChild(ov); return; } // слово мастера — вход всегда и везде
     if (!word) { msg.textContent = eveningNext ? 'Код на следующий день ещё не подготовлен' : 'Сегодня вход закрыт — нет кодового слова.'; return; }
     var h = d.getHours();
     if (!win(d)) { msg.textContent = 'Окно входа: 9:00–10:00 и 21:00–22:00 — код текущего дня; 22:00–23:00 — код следующего дня по Москве.'; return; }
@@ -476,6 +477,7 @@
   }, 50);
 })();
 </script>
+<div class="intro"><video src="Картинки/заставка видео.mp4" autoplay muted loop playsinline poster="Картинки/2 червы в проект по МАтрице.jpg"></video></div>
 <h1>✦ Навигатор: энергии дня ✦</h1>
 <div style="text-align:center;margin:2px 0 4px">
   <button id="projBtn" style="padding:7px 14px;font-size:14px;cursor:pointer;border:1px solid #c9b98f;background:rgba(201,168,106,.12);color:#7a5c2e;border-radius:8px;font-family:Georgia,serif;letter-spacing:1px">🔮 Проект «Матрица»</button>
@@ -513,7 +515,7 @@
 
 <div class="test-access"><button id="testAccessButton" type="button">🔒 Тест: окружение, события и Dynamics</button><p id="testAccessStatus" class="local-mark"></p></div>
 <section id="testWorkspace" class="local-workspace" aria-label="Тестовые окружение и события" hidden>
-  <div class="wide"><h2>Моё окружение и события</h2><p class="local-mark">Тестовые записи хранятся только в браузере этого устройства. Аккаунты, сервер, синхронизация и публичная версия не создаются.</p></div>
+  <div class="wide"><h2>Моё окружение и события</h2><p class="local-mark">Локальные рабочие записи хранятся только в браузере этого компьютера. Аккаунты, сервер, синхронизация и публичная версия не создаются.</p></div>
   <div><h3>Моё окружение</h3><div id="localPeople"></div><div class="event-actions"><button id="addLocalPerson" type="button">+ Добавить человека</button></div><div id="personEditor" class="editor"><h3 id="personEditorTitle">Человек</h3><label>Имя<input id="personName" maxlength="60"></label><label>Дата рождения<input id="personBirthDate" type="date"></label><label>Категория<input id="personCategory" maxlength="40" placeholder="Например, семья или коллега"></label><label>Заметка<textarea id="personNote" maxlength="300" placeholder="Локальная заметка"></textarea></label><div class="event-actions"><button id="saveLocalPerson" type="button">Сохранить человека</button><button id="cancelLocalPerson" type="button">Отмена</button></div></div></div>
   <div><h3>События</h3><div id="localEvents"></div><div id="eventEditor" class="editor"><h3 id="eventEditorTitle">Событие</h3><label>Название<input id="eventTitle" maxlength="80" placeholder="Например, встреча команды"></label><label>Дата<input id="eventDate" type="date"></label><label>Время <span class="meta">(необязательно)</span><input id="eventTime" type="time"></label><label>Описание<textarea id="eventDescription" maxlength="500" placeholder="Локальное описание события"></textarea></label><div id="eventPeople"></div><div class="event-actions"><button id="saveLocalEvent" type="button">Сохранить событие</button><button id="cancelLocalEvent" type="button">Отмена</button></div></div><div class="event-actions"><button id="addLocalEvent" type="button">+ Добавить событие</button></div></div>
    <div class="wide"><h3 id="localSelectionTitle">Команда для Dynamics</h3><p id="localSelection" class="status">Выберите событие или отметьте людей явно.</p><p class="local-mark">Добавление человека в окружение не включает его в расчёт автоматически.</p><div class="event-actions"><button id="openDynamicsFromEvent" type="button">↔ Открыть динамику с выбранной командой</button></div></div>
@@ -552,7 +554,7 @@ let sel = null;
 
 function key(d, m) { return d + '.' + (m + 1); }
 
-  const IMG = { '2 черв': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/2 червы в проект по МАтрице.jpg', '3 черв': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/3 черв.jpg', '4 черв': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/4 черв.jpg', '5 черв': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Червовая масть/5 червы.jpg', '6 черв': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/6 червовая.jpg', '7 черв': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/7 черв.jpg', '8 черв': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/8 черв.jpg', '9 черв': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/9 черв.jpg', '10 черв': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/10 черв.jpg', 'Дама черв': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Дама червовая.jpg', 'Король черв': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Червовая масть/Король червы.png', '2 треф': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Трефовая масть/2 треф.jpg', 'Туз треф': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Трефовая масть/Туз треф.jpg', '3 треф': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Трефовая масть/3 треф.jpg', '4 треф': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Трефовая масть/4 треф.jpg', '5 треф': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Трефовая масть/5 треф.jpg', '6 треф': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Трефовая масть/6 треф.jpg', '7 треф': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Трефовая масть/7 треф.jpg', '8 треф': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Трефовая масть/8 треф.jpg', '9 треф': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Трефовая масть/9 треф.jpg', '10 треф': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Трефовая масть/10 треф.jpg', '2 бубен': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Бубновая масть/2 бубен в красном.jpg', '3 бубен': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Бубновая масть/3 бубен в красном.jpg', '4 бубен': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Бубновая масть/4 бубен.jpg', 'Туз бубен': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Бубновая масть/Туз бубен в красном.jpg', 'Дама бубен': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Бубновая масть/Дама бубен в красном.jpg', 'Король бубен': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Бубновая масть/Король бубен в красном.jpg', 'Король треф': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Трефовая масть/Король треф.jpg', 'Туз черв': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Туз черв.jpg', 'Валет черв': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/валет черв.jpg', 'валет черв': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/валет черв.jpg', 'Туз пик': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Пиковая масть/Туз пик.jpg', '2 пик': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Пиковая масть/2 пик.jpg', '3 пик': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Пиковая масть/3 пик.jpg', '4 пик': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Пиковая масть/4 пик.jpg', '5 пик': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Пиковая масть/5 пик.jpg', '6 пик': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Пиковая масть/6 пик.jpg', '7 пик': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Пиковая масть/7 пик.jpg', '8 пик': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Пиковая масть/8 пик.jpg', '9 пик': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Пиковая масть/9 пик.jpg', '10 пик': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Пиковая масть/10 пик.jpg', 'Валет пик': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Пиковая масть/валет пик.jpg', 'Дама пик': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Пиковая масть/Дама пик.jpg', 'Король пик': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Пиковая масть/король пик.jpg' , '5 бубен': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Бубновая масть/5 бубен в красном.jpg', '6 бубен': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Бубновая масть/6 бубен в красном.jpg', '7 бубен': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Бубновая масть/7 бубен в красном.jpg', '8 бубен': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Бубновая масть/8 бубен в красном.jpg', '9 бубен': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Бубновая масть/9 бубен в красном.jpg', '10 бубен': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Бубновая масть/10 бубен в красном.jpg', 'Валет бубен': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Бубновая масть/Валет бубен в красном.jpg', 'Валет треф': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Трефовая масть/Валет треф.jpg' , 'Дама треф': 'https://magicmatrixshanti-ops.github.io/navigator/Картинки/Трефовая масть/Дама треф.jpg' };
+  const IMG = { '2 черв': 'Картинки/2 червы в проект по МАтрице.jpg', '3 черв': 'Картинки/3 черв.jpg', '4 черв': 'Картинки/4 черв.jpg', '5 черв': 'Картинки/Червовая масть/5 червы.jpg', '6 черв': 'Картинки/6 червовая.jpg', '7 черв': 'Картинки/7 черв.jpg', '8 черв': 'Картинки/8 черв.jpg', '9 черв': 'Картинки/9 черв.jpg', '10 черв': 'Картинки/10 черв.jpg', 'Дама черв': 'Картинки/Дама червовая.jpg', 'Король черв': 'Картинки/Червовая масть/Король червы.png', '2 треф': 'Картинки/Трефовая масть/2 треф.jpg', 'Туз треф': 'Картинки/Трефовая масть/Туз треф.jpg', '3 треф': 'Картинки/Трефовая масть/3 треф.jpg', '4 треф': 'Картинки/Трефовая масть/4 треф.jpg', '5 треф': 'Картинки/Трефовая масть/5 треф.jpg', '6 треф': 'Картинки/Трефовая масть/6 треф.jpg', '7 треф': 'Картинки/Трефовая масть/7 треф.jpg', '8 треф': 'Картинки/Трефовая масть/8 треф.jpg', '9 треф': 'Картинки/Трефовая масть/9 треф.jpg', '10 треф': 'Картинки/Трефовая масть/10 треф.jpg', '2 бубен': 'Картинки/Бубновая масть/2 бубен в красном.jpg', '3 бубен': 'Картинки/Бубновая масть/3 бубен в красном.jpg', '4 бубен': 'Картинки/Бубновая масть/4 бубен.jpg', 'Туз бубен': 'Картинки/Бубновая масть/Туз бубен в красном.jpg', 'Дама бубен': 'Картинки/Бубновая масть/Дама бубен в красном.jpg', 'Король бубен': 'Картинки/Бубновая масть/Король бубен в красном.jpg', 'Король треф': 'Картинки/Трефовая масть/Король треф.jpg', 'Туз черв': 'Картинки/Туз черв.jpg', 'Валет черв': 'Картинки/валет черв.jpg', 'валет черв': 'Картинки/валет черв.jpg', 'Туз пик': 'Картинки/Пиковая масть/Туз пик.jpg', '2 пик': 'Картинки/Пиковая масть/2 пик.jpg', '3 пик': 'Картинки/Пиковая масть/3 пик.jpg', '4 пик': 'Картинки/Пиковая масть/4 пик.jpg', '5 пик': 'Картинки/Пиковая масть/5 пик.jpg', '6 пик': 'Картинки/Пиковая масть/6 пик.jpg', '7 пик': 'Картинки/Пиковая масть/7 пик.jpg', '8 пик': 'Картинки/Пиковая масть/8 пик.jpg', '9 пик': 'Картинки/Пиковая масть/9 пик.jpg', '10 пик': 'Картинки/Пиковая масть/10 пик.jpg', 'Валет пик': 'Картинки/Пиковая масть/валет пик.jpg', 'Дама пик': 'Картинки/Пиковая масть/Дама пик.jpg', 'Король пик': 'Картинки/Пиковая масть/король пик.jpg' , '5 бубен': 'Картинки/Бубновая масть/5 бубен в красном.jpg', '6 бубен': 'Картинки/Бубновая масть/6 бубен в красном.jpg', '7 бубен': 'Картинки/Бубновая масть/7 бубен в красном.jpg', '8 бубен': 'Картинки/Бубновая масть/8 бубен в красном.jpg', '9 бубен': 'Картинки/Бубновая масть/9 бубен в красном.jpg', '10 бубен': 'Картинки/Бубновая масть/10 бубен в красном.jpg', 'Валет бубен': 'Картинки/Бубновая масть/Валет бубен в красном.jpg', 'Валет треф': 'Картинки/Трефовая масть/Валет треф.jpg' , 'Дама треф': 'Картинки/Трефовая масть/Дама треф.jpg' };
 const LINKS = {
   tg: 'https://t.me/Magic_Matrix',                              // Telegram мастеру
   tgGroup: 'https://t.me/+hRlwqaBPk-UyNTEy',                    // Группа: Книга Судеб. Матрица Судеб
@@ -642,7 +644,7 @@ function activePer(bk, tNow) {
   return null;
 }
  function masterUI(){
-   try{ return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !!localStorage.getItem('matr_master') || !!localStorage.getItem('matr_master_date'); }catch(e){ return /^(localhost|127\.0\.0\.1)$/.test(location.hostname); }
+   try{ return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !!localStorage.getItem('matr_test_master') || !!localStorage.getItem('matr_test_master_date'); }catch(e){ return /^(localhost|127\.0\.0\.1)$/.test(location.hostname); }
   }
  function openDynamicsContext(){
    const dateKey = key(sel, cur.m);
@@ -1068,7 +1070,7 @@ function showRes() {
 
 // ===== КАБИНЕТ МАСТЕРА (секретный режим: Ctrl+Shift+M, пароль «шанти») =====
 (function(){
-  var LS='matr_master', LSD='matr_master_date';
+  var LS='matr_test_master', LSD='matr_test_master_date';
   function load(k){ try{ return JSON.parse(localStorage.getItem(k)||'{}'); }catch(e){ return {}; } }
   function save(k,o){ try{ localStorage.setItem(k, JSON.stringify(o)); }catch(e){ alert('Не удалось сохранить: хранилище браузера недоступно'); } }
   window.masterData=function(card){ return card?(load(LS)[card]||null):null; };
@@ -1351,12 +1353,7 @@ document.getElementById('voiceBtn').onclick = function(){
  };
  try{ var _iv = localStorage.getItem('matr_voice'); var _vb = document.getElementById('voiceBtn'); if(_iv === 'f'){ _vb.textContent = '🎙 Голос: Ж'; _vb.title = 'Ирина (женский)'; } else if(_iv === 'c'){ _vb.textContent = '🎙 Голос: С'; _vb.title = 'Голос Создателя — Шанти (её записи)'; } else { _vb.title = 'Павел (мужской)'; } }catch(e){}
  try{ var _sp = parseFloat(localStorage.getItem('matr_speed')||'1.2'); var _sb = document.getElementById('speedBtn'); _sb.textContent='⏩ Скорость: '+String(_sp).replace('.',',')+'×'; }catch(e){}
- if(!masterUI()){
-   var _pb = document.getElementById('projBtn');
-   var _pm = document.getElementById('projMenu');
-   if(_pb) _pb.style.display='none';
-   if(_pm) _pm.style.display='none';
- }
+
  document.getElementById('projNav').onclick = function(){ document.getElementById('projMenu').style.display='none'; };
 document.getElementById('projMaster').onclick = function(){ document.getElementById('projMenu').style.display='none'; openMaster(null,'cards'); };
 document.getElementById('projDates').onclick = function(){ document.getElementById('projMenu').style.display='none'; openMaster(null,'dates'); };
@@ -1408,16 +1405,18 @@ document.getElementById('go').onclick = showRes;
    document.getElementById('cancelLocalDelete').onclick=function(){ pendingDeletion=null; }; document.getElementById('confirmLocalDelete').onclick=function(){ confirmLocalDelete(); document.getElementById('deleteLocalDialog').close(); };
    document.getElementById('saveLocalEvent').onclick=function(){ var title=document.getElementById('eventTitle').value.trim(), date=document.getElementById('eventDate').value, ids=[].slice.call(document.querySelectorAll('.eventPersonPick:checked')).map(function(box){return box.value;}); if(!title||!date||ids.length<2){ alert('Укажите название, дату и минимум двух участников.'); return; } var record={id:editingEventId||'e-'+Date.now(),title:title,date:date,time:document.getElementById('eventTime').value,description:document.getElementById('eventDescription').value.trim(),participantIds:ids}; var index=testState.events.findIndex(function(event){return event.id===editingEventId;}); if(index>=0) testState.events[index]=record; else testState.events.push(record); testSave(); testSelectedEventId=record.id; testSelectedPeopleIds=ids.slice(); testSyncDate(record.date); closeEventEditor(); testRender(); };
   document.getElementById('openDynamicsFromEvent').onclick=function(){ if(testSelectedPeopleIds.length<2){ alert('Для Dynamics выберите минимум двух людей.'); return; } openDynamicsContext(); };
-   const TEST_ACCESS_STORE = 'matrix_test_dynamics_access_until_v1';
-   const TEST_ACCESS_MS = 60 * 60 * 1000;
-   function testOwnerAccess(){ try { return !!localStorage.getItem('matr_master') || !!localStorage.getItem('matr_master_date'); } catch(e) { return false; } }
-   function testAccessUntil(){ try { return Number(localStorage.getItem(TEST_ACCESS_STORE) || 0); } catch(e) { return 0; } }
-   function testAccessOpen(){ return testOwnerAccess() || testAccessUntil() > Date.now(); }
-   function testFormatRemaining(){ var ms=Math.max(0,testAccessUntil()-Date.now()); var min=Math.ceil(ms/60000); return min>0?'Осталось примерно '+min+' мин.':'Доступ закрыт.'; }
-   function testRenderAccess(){ var workspace=document.getElementById('testWorkspace'), button=document.getElementById('testAccessButton'), status=document.getElementById('testAccessStatus'), owner=testOwnerAccess(), open=testAccessOpen(); workspace.hidden=!open; button.textContent=open?'🔒 Закрыть тестовый раздел':'🔒 Тест: окружение, события и Dynamics'; status.textContent=owner?'Режим Создателя: тестовый раздел всегда открыт на этом устройстве.':(open?'Тестовый доступ открыт на 1 час. '+testFormatRemaining():'Доступ к тестовому разделу закрыт.'); }
-   document.getElementById('testAccessButton').onclick=function(){ if(testAccessOpen()){ if(testOwnerAccess()){ alert('В режиме Создателя тестовый раздел всегда открыт на этом устройстве.'); return; } try{localStorage.removeItem(TEST_ACCESS_STORE);}catch(e){} testRenderAccess(); return; } var word=window.prompt('Введите кодовое слово для тестового раздела:',''); if(String(word||'').trim().toLowerCase()!=='джокер'){ alert('Кодовое слово не подошло.'); return; } try{localStorage.setItem(TEST_ACCESS_STORE,String(Date.now()+TEST_ACCESS_MS));}catch(e){} testRenderAccess(); };
-   testSave(); testRender(); testRenderAccess();
- const matrix3d8dBtn = document.getElementById('matrix3d8dBtn');
+  testSave(); testRender();
+
+    const TEST_ACCESS_STORE = 'matrix_test_dynamics_access_until_v1';
+    const TEST_ACCESS_MS = 60 * 60 * 1000;
+    function testOwnerAccess(){ try { return !!localStorage.getItem('matr_test_master') || !!localStorage.getItem('matr_test_master_date'); } catch(e) { return false; } }
+    function testAccessUntil(){ try { return Number(localStorage.getItem(TEST_ACCESS_STORE) || 0); } catch(e) { return 0; } }
+    function testAccessOpen(){ return testOwnerAccess() || testAccessUntil() > Date.now(); }
+    function testFormatRemaining(){ var ms=Math.max(0,testAccessUntil()-Date.now()); var min=Math.ceil(ms/60000); return min>0?'Осталось примерно '+min+' мин.':'Доступ закрыт.'; }
+    function testRenderAccess(){ var workspace=document.getElementById('testWorkspace'), button=document.getElementById('testAccessButton'), status=document.getElementById('testAccessStatus'), owner=testOwnerAccess(), open=testAccessOpen(); workspace.hidden=!open; button.textContent=open?'🔒 Закрыть тестовый раздел':'🔒 Тест: окружение, события и Dynamics'; status.textContent=owner?'Режим Создателя: тестовый раздел всегда открыт на этом устройстве.':(open?'Тестовый доступ открыт на 1 час. '+testFormatRemaining():'Доступ к тестовому разделу закрыт.'); }
+    document.getElementById('testAccessButton').onclick=function(){ if(testAccessOpen()){ if(testOwnerAccess()){ alert('В режиме Создателя тестовый раздел всегда открыт на этом устройстве.'); return; } try{localStorage.removeItem(TEST_ACCESS_STORE);}catch(e){} testRenderAccess(); return; } var word=window.prompt('Введите кодовое слово для тестового раздела:',''); if(String(word||'').trim().toLowerCase()!=='джокер'){ alert('Кодовое слово не подошло.'); return; } try{localStorage.setItem(TEST_ACCESS_STORE,String(Date.now()+TEST_ACCESS_MS));}catch(e){} testRenderAccess(); };
+    testSave(); testRender(); testRenderAccess();
+const matrix3d8dBtn = document.getElementById('matrix3d8dBtn');
   if (matrix3d8dBtn) matrix3d8dBtn.onclick = () => { const b = document.getElementById('matrix3d8dBox'); const base = '<h3>✦ Матрица 3D и 8D: путь к реализации желаемого</h3><p><b>Как выйти из автоматизма 3D и войти в осознанное действие 8D</b></p><p>3D — внешняя действительность: карта дня, общий ресурс дня, КПУ и внешний ключ планетарного управителя.</p><p>8D — внутреннее состояние человека: личная карта, личный код доступа к ресурсу, код доступа к КПУ и личное восприятие.</p><p><b>8D — это твоё внутреннее состояние. Меняя внутреннее состояние, ты меняешь для себя декорации в Матрице 3D, потому что меняется твоё восприятие.</b></p><p>Навигатор помогает думать, творить, действовать и принимать осознанные решения, оттачивая логическое и творческое мышление для счастливого проживания своей жизни.</p><p><b>Наблюдение → понимание → решение → действие → проверка результата.</b></p><p>Посмотри на карту дня, почувствуй свой резонанс и выбери один осознанный шаг.</p>'; const joker = '<hr><p>Становление Джокером это наивысшая точка реализации КАЖДОГО человека разумного!<br>Стать Человеком СО-ТВОРЦ-ОМ!</p><p>Джокер – это выразительный символ здорового оптимизма и творческого подхода к любой ситуации, он находится вне Матрицы, то есть он, в отличие от других карт, не ограничен раскладами матрицы.</p><p>Есть джокер по рождению(человек, родившийся 31.12), а есть Джокер по жизни (это новое качество человека-творца, который научился "ходить" по всем картам-путям Матрицы.</p><p>Родившийся 31.12 несёт в себе огромный потенциал, но у него и задача непростая - карма - прохождение уроков-задач с каждым человеком, с которым он пересекается.<br>Если джокер появляется в вашей жизни, ждите неожиданностей.</p><p><b>ДЖОКЕР - ИСКУССТВО БЫТЬ СВОБОДНЫМ.</b><br>Джокер это новое качество человека.</p>'; b.innerHTML = base + (sel === 31 && cur.m === 11 ? joker : ''); b.style.display = b.style.display === 'block' ? 'none' : 'block'; };
 render();
 </script>
