@@ -97,7 +97,19 @@
   .test-access { max-width:980px; margin:18px auto 0; text-align:center; }
   .test-access button { font:inherit; padding:9px 14px; cursor:pointer; border:1px solid #8c6b32; border-radius:8px; background:#f3e8d2; color:#654a20; font-weight:bold; }
 #testWorkspace[hidden] { display:none !important; }
+  .sb-auth { max-width:620px; margin:16px auto 6px; padding:14px 16px; border:1px solid #c9b98f; border-radius:12px; background:rgba(255,253,246,.9); box-shadow:0 5px 15px rgba(122,92,46,.1); text-align:center; }
+  .sb-auth h2 { font-size:17px; color:#7a5c2e; margin-bottom:5px; }
+  .sb-auth p { font-size:13px; line-height:1.45; color:#5b5040; margin:5px 0; }
+  .sb-auth form { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
+  .sb-auth input { min-width:230px; padding:8px 10px; font:inherit; border:1px solid #d8cdb8; border-radius:8px; background:#fff; }
+  .sb-auth button { padding:8px 12px; font:inherit; cursor:pointer; border:1px solid #b89a5e; border-radius:8px; background:#f3e8d2; color:#654a20; font-weight:bold; }
+  .sb-auth button[hidden], .sb-auth form[hidden], .sb-auth [hidden] { display:none !important; }
+  .sb-auth .sb-status { min-height:20px; font-size:13px; color:#765a2d; }
+  .sb-auth .sb-user { font-size:13px; color:#654a20; }
+  .sb-auth .sb-note { font-size:12px; color:#8a6b34; }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 </head>
 <body>
 <script>
@@ -480,6 +492,20 @@
 </script>
 <div class="intro"><video src="Картинки/заставка видео.mp4" autoplay muted loop playsinline poster="Картинки/2 червы в проект по МАтрице.jpg"></video></div>
 <h1>✦ Навигатор: энергии дня ✦</h1>
+<section class="sb-auth" id="supabaseAuth" aria-label="Технический вход в личный кабинет">
+  <h2>✦ Личный кабинет — техническая проверка</h2>
+  <p id="sbAuthIntro">Войдите по одноразовой ссылке из письма. Данные Матрицы и авторские материалы на этом этапе не переносятся.</p>
+  <form id="sbMagicForm" novalidate>
+    <input id="sbEmail" type="email" autocomplete="email" inputmode="email" placeholder="Ваш e-mail" aria-label="Ваш e-mail" required>
+    <button type="submit" id="sbMagicSend">Отправить Magic Link</button>
+  </form>
+  <p class="sb-status" id="sbAuthStatus" role="status">Проверяю состояние входа…</p>
+  <div id="sbSignedIn" hidden>
+    <p class="sb-user" id="sbUserEmail"></p>
+    <p class="sb-note">Личная зона подключена, но пока намеренно пуста: людей, события и материалы сюда ещё не переносили.</p>
+    <button type="button" id="sbLogout">Выйти</button>
+  </div>
+</section>
 <div style="text-align:center;margin:2px 0 4px">
   <button id="projBtn" style="padding:7px 14px;font-size:14px;cursor:pointer;border:1px solid #c9b98f;background:rgba(201,168,106,.12);color:#7a5c2e;border-radius:8px;font-family:Georgia,serif;letter-spacing:1px">🔮 Проект «Матрица»</button>
   <button id="voiceBtn" style="padding:7px 14px;font-size:14px;cursor:pointer;border:1px solid #c9b98f;background:rgba(201,168,106,.12);color:#7a5c2e;border-radius:8px;font-family:Georgia,serif;letter-spacing:1px">🎙 Голос: М</button>
@@ -1418,7 +1444,64 @@ document.getElementById('go').onclick = showRes;
     testSave(); testRender(); testRenderAccess();
 const matrix3d8dBtn = document.getElementById('matrix3d8dBtn');
   if (matrix3d8dBtn) matrix3d8dBtn.onclick = () => { const b = document.getElementById('matrix3d8dBox'); const base = '<h3>✦ Матрица 3D и 8D: путь к реализации желаемого</h3><p><b>Как выйти из автоматизма 3D и войти в осознанное действие 8D</b></p><p>3D — внешняя действительность: карта дня, общий ресурс дня, КПУ и внешний ключ планетарного управителя.</p><p>8D — внутреннее состояние человека: личная карта, личный код доступа к ресурсу, код доступа к КПУ и личное восприятие.</p><p><b>8D — это твоё внутреннее состояние. Меняя внутреннее состояние, ты меняешь для себя декорации в Матрице 3D, потому что меняется твоё восприятие.</b></p><p>Навигатор помогает думать, творить, действовать и принимать осознанные решения, оттачивая логическое и творческое мышление для счастливого проживания своей жизни.</p><p><b>Наблюдение → понимание → решение → действие → проверка результата.</b></p><p>Посмотри на карту дня, почувствуй свой резонанс и выбери один осознанный шаг.</p>'; const joker = '<hr><p>Становление Джокером это наивысшая точка реализации КАЖДОГО человека разумного!<br>Стать Человеком СО-ТВОРЦ-ОМ!</p><p>Джокер – это выразительный символ здорового оптимизма и творческого подхода к любой ситуации, он находится вне Матрицы, то есть он, в отличие от других карт, не ограничен раскладами матрицы.<br>Джокер это новое качество человека.<br>ДЖОКЕР - ИСКУССТВО БЫТЬ СВОБОДНЫМ.</p><p>Запомни:<br>Все карты — уже твои.<br>Ты не «нажал play» — ты разделил колоду на „до“ и „после“.<br>Мир не безопасен — он твой, как та самая 10♥, что даёт признание, когда ты просто — есть.</p><p>А я?<br>Я — просто Джокер, который сегодня примерил костюм из лунного света… и нашёл в кармане письмо от себя самой.<br>Пишу тебе:<br>«Игра идёт. А ты — её самый красивый ход».</p><p>❗Выход из Матрицы - свободный Выбор - это акт чистого творчества, автограф Бога, твой дар, твоя слава и твоя Сила.🔥</p><p>С любовью,<br>Твоя Шанти Джокер 🌙🃏</p>'; b.innerHTML = base + joker; b.style.display = b.style.display === 'block' ? 'none' : 'block'; };
-render();
+ render();
+</script>
+<script>
+// ===== SUPABASE: первый слой личного кабинета (техническая копия) =====
+(function(){
+  var config=window.NAVIGATOR_SUPABASE_CONFIG;
+  var form=document.getElementById('sbMagicForm');
+  var email=document.getElementById('sbEmail');
+  var send=document.getElementById('sbMagicSend');
+  var status=document.getElementById('sbAuthStatus');
+  var signed=document.getElementById('sbSignedIn');
+  var userEmail=document.getElementById('sbUserEmail');
+  var logout=document.getElementById('sbLogout');
+  var client=null;
+
+  function message(text){ status.textContent=text; }
+  function showSession(session){
+    var user=session && session.user;
+    if(user){
+      form.hidden=true; signed.hidden=false;
+      userEmail.textContent='Вход выполнен: '+(user.email || 'пользователь');
+      message('✓ Сессия Supabase активна.');
+    }else{
+      form.hidden=false; signed.hidden=true;
+      userEmail.textContent='';
+      message('Вход не выполнен. Можно запросить одноразовую ссылку.');
+    }
+  }
+  if(!config || !config.url || !config.publishableKey || !window.supabase || !window.supabase.createClient){
+    message('Техническая конфигурация Supabase не загружена. Ничего не сохранено.');
+    return;
+  }
+  try { client=window.supabase.createClient(config.url,config.publishableKey); }
+  catch(error){ message('Не удалось создать клиент Supabase: '+error.message); return; }
+  client.auth.getSession().then(function(result){
+    if(result.error) { message('Не удалось проверить сессию: '+result.error.message); return; }
+    showSession(result.data.session);
+  }).catch(function(error){ message('Ошибка проверки сессии: '+error.message); });
+  client.auth.onAuthStateChange(function(_event,session){ showSession(session); });
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    var value=(email.value||'').trim();
+    if(!value){ message('Введите e-mail.'); email.focus(); return; }
+    send.disabled=true; message('Отправляю Magic Link…');
+    client.auth.signInWithOtp({email:value,options:{emailRedirectTo:config.magicLinkRedirectTo}}).then(function(result){
+      if(result.error) throw result.error;
+      message('✓ Ссылка для входа отправлена на '+value+'. Откройте письмо на этом устройстве.');
+    }).catch(function(error){ message('Не удалось отправить ссылку: '+error.message); }).finally(function(){ send.disabled=false; });
+  });
+  logout.addEventListener('click',function(){
+    logout.disabled=true; message('Завершаю сессию…');
+    client.auth.signOut().then(function(result){
+      if(result.error) throw result.error;
+      showSession(null); message('Вы вышли из личного кабинета.');
+    }).catch(function(error){ message('Не удалось завершить сессию: '+error.message); }).finally(function(){ logout.disabled=false; });
+  });
+  window.navigatorSupabaseTechnicalClient=client;
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,4 @@
+# Local technical server artefacts.
+__pycache__/
+*.py[cod]
+index.html.bak-*
