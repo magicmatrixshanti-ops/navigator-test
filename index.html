@@ -674,18 +674,20 @@ function activePer(bk, tNow) {
    try{ return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !!localStorage.getItem('matr_test_master') || !!localStorage.getItem('matr_test_master_date'); }catch(e){ return /^(localhost|127\.0\.0\.1)$/.test(location.hostname); }
   }
  function openDynamicsContext(){
+   const participantIds = getDynamicsParticipantIds();
+   if (participantIds.length < 2 || participantIds.length > 22) {
+     alert('Для Dynamics выберите от 2 до 22 участников.');
+     return;
+   }
    const dateKey = key(sel, cur.m);
    const dayCard = (DATA.dates[dateKey] || [])[0] || '';
-   const text = (DATA.texts && DATA.texts[dayCard]) || {};
-   const fallback = DATA.cards && DATA.cards[dayCard] ? DATA.cards[dayCard].d : '';
    const params = new URLSearchParams({
      selectedDate: cur.y + '-' + String(cur.m + 1).padStart(2, '0') + '-' + String(sel).padStart(2, '0'),
      dayCard: dayCard,
-     dayResource: text.d || fallback || '',
-      participantIds: getDynamicsParticipantIds().join(','),
+      participantIds: participantIds.join(','),
       sourceEventId: getDynamicsSourceEventId()
    });
-   window.open('group-dynamics/index.html?' + params.toString(), '_blank', 'noopener');
+   window.location.assign('group-dynamics/index.html?' + params.toString());
  }
  function moreBox(bk, suf, cardName, dateKey) {
   suf = suf || '';
@@ -1430,7 +1432,7 @@ document.getElementById('go').onclick = showRes;
   document.getElementById('saveLocalPerson').onclick=function(){ var name=document.getElementById('personName').value.trim(), birthDate=document.getElementById('personBirthDate').value; if(!name||!birthDate){ alert('Укажите имя и дату рождения.'); return; } var record={id:editingPersonId||'p-'+Date.now(),name:name,birthDate:birthDate,category:document.getElementById('personCategory').value.trim(),note:document.getElementById('personNote').value.trim()}; var index=testState.people.findIndex(function(person){return person.id===editingPersonId;}); if(index>=0) testState.people[index]=record; else testState.people.push(record); testSave(); closePersonEditor(); testRender(); };
    document.getElementById('addLocalEvent').onclick=function(){openEventEditor('');}; document.getElementById('cancelLocalEvent').onclick=closeEventEditor;
    document.getElementById('cancelLocalDelete').onclick=function(){ pendingDeletion=null; }; document.getElementById('confirmLocalDelete').onclick=function(){ confirmLocalDelete(); document.getElementById('deleteLocalDialog').close(); };
-   document.getElementById('saveLocalEvent').onclick=function(){ var title=document.getElementById('eventTitle').value.trim(), date=document.getElementById('eventDate').value, ids=[].slice.call(document.querySelectorAll('.eventPersonPick:checked')).map(function(box){return box.value;}); if(!title||!date||ids.length<2){ alert('Укажите название, дату и минимум двух участников.'); return; } var record={id:editingEventId||'e-'+Date.now(),title:title,date:date,time:document.getElementById('eventTime').value,description:document.getElementById('eventDescription').value.trim(),participantIds:ids}; var index=testState.events.findIndex(function(event){return event.id===editingEventId;}); if(index>=0) testState.events[index]=record; else testState.events.push(record); testSave(); testSelectedEventId=record.id; testSelectedPeopleIds=ids.slice(); testSyncDate(record.date); closeEventEditor(); testRender(); };
+   document.getElementById('saveLocalEvent').onclick=function(){ var title=document.getElementById('eventTitle').value.trim(), date=document.getElementById('eventDate').value, ids=[].slice.call(document.querySelectorAll('.eventPersonPick:checked')).map(function(box){return box.value;}); if(!title||!date||ids.length<2||ids.length>22){ alert('Укажите название, дату и от 2 до 22 участников.'); return; } var record={id:editingEventId||'e-'+Date.now(),title:title,date:date,time:document.getElementById('eventTime').value,description:document.getElementById('eventDescription').value.trim(),participantIds:ids}; var index=testState.events.findIndex(function(event){return event.id===editingEventId;}); if(index>=0) testState.events[index]=record; else testState.events.push(record); testSave(); testSelectedEventId=record.id; testSelectedPeopleIds=ids.slice(); testSyncDate(record.date); closeEventEditor(); testRender(); };
   document.getElementById('openDynamicsFromEvent').onclick=function(){ if(testSelectedPeopleIds.length<2){ alert('Для Dynamics выберите минимум двух людей.'); return; } openDynamicsContext(); };
   testSave(); testRender();
 
