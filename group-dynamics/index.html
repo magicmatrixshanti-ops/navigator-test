@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Локальная динамика отношений команды.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://oamazitpkyzfqlmmmebw.supabase.co; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
   <title>Динамика отношений</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
@@ -22,9 +23,9 @@
   <section id="supabaseAuth" aria-label="Вход в личный кабинет">
     <h2>Вход в личный кабинет</h2>
     <p>Подтвердите e-mail одноразовой ссылкой, чтобы открыть Dynamics.</p>
-    <form id="gdMagicForm" novalidate><input id="gdEmail" type="email" autocomplete="email" placeholder="Ваш e-mail" required><button id="gdMagicSend" type="submit">Отправить ссылку</button></form>
-    <p id="gdAuthStatus" role="status">Проверяю состояние входа…</p>
-    <div id="gdSignedIn" hidden><p id="gdUserEmail"></p><button id="gdLogout" type="button">Выйти</button></div>
+    <form id="gdMagicForm" novalidate><input id="gdEmail" type="email" autocomplete="email" placeholder="Ваш e-mail" aria-label="Ваш e-mail" required><button id="gdMagicSend" type="submit">Отправить ссылку</button></form>
+    <p id="gdAuthStatus" role="status" aria-live="polite">Проверяю состояние входа…</p>
+    <div id="gdSignedIn" hidden><p id="gdUserEmail" role="status"></p><button id="gdLogout" type="button">Выйти</button></div>
   </section>
   <main>
     <header>
@@ -77,22 +78,6 @@
    <script src="../kpu_practices.js"></script>
    <script src="../kpu_access_practices.js"></script>
    <script src="app.js?v=20261114-access-practice"></script>
-   <script>
-   (function(){
-     var config=window.NAVIGATOR_SUPABASE_CONFIG, form=document.getElementById('gdMagicForm'), email=document.getElementById('gdEmail'), send=document.getElementById('gdMagicSend'), status=document.getElementById('gdAuthStatus'), signed=document.getElementById('gdSignedIn'), userEmail=document.getElementById('gdUserEmail'), logout=document.getElementById('gdLogout');
-     function message(text){ status.textContent=text; }
-     function showUser(user){
-       if(user){ document.documentElement.classList.remove('auth-pending'); form.hidden=true; signed.hidden=false; userEmail.textContent='Вход выполнен: '+(user.email||'пользователь'); message('✓ Сессия подтверждена сервером.'); }
-       else { document.documentElement.classList.add('auth-pending'); form.hidden=false; signed.hidden=true; userEmail.textContent=''; message('Вход не выполнен. Можно запросить одноразовую ссылку.'); }
-     }
-     if(!config || !window.supabase || !window.supabase.createClient){ message('Конфигурация входа недоступна.'); return; }
-     var client=window.supabase.createClient(config.url,config.publishableKey);
-     function verify(){ return client.auth.getUser().then(function(result){ showUser(result.error||!result.data||!result.data.user ? null : result.data.user); if(result.error) message('Сессия не подтверждена сервером: '+result.error.message); }).catch(function(error){ showUser(null); message('Ошибка проверки сессии: '+error.message); }); }
-     verify();
-     client.auth.onAuthStateChange(function(event){ if(event==='SIGNED_OUT') showUser(null); else if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED'||event==='INITIAL_SESSION') verify(); });
-     form.addEventListener('submit',function(event){ event.preventDefault(); var value=(email.value||'').trim(); if(!value){ message('Введите e-mail.'); return; } send.disabled=true; message('Отправляю ссылку…'); client.auth.signInWithOtp({email:value,options:{emailRedirectTo:config.magicLinkRedirectTo}}).then(function(result){ if(result.error) throw result.error; message('✓ Ссылка отправлена. Откройте письмо на этом устройстве.'); }).catch(function(error){ message('Не удалось отправить ссылку: '+error.message); }).finally(function(){ send.disabled=false; }); });
-     logout.addEventListener('click',function(){ logout.disabled=true; client.auth.signOut().then(function(result){ if(result.error) throw result.error; showUser(null); }).catch(function(error){ message('Не удалось завершить сессию: '+error.message); }).finally(function(){ logout.disabled=false; }); });
-   })();
-   </script>
+   <script src="../auth-guard.js"></script>
 </body>
 </html>

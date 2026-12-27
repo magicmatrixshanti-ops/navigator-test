@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://oamazitpkyzfqlmmmebw.supabase.co; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>Навигатор — энергии дня</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -117,7 +118,7 @@
 <script>document.documentElement.classList.add('auth-pending');</script>
 </head>
 <body>
-<div class="intro"><video src="Картинки/заставка видео.mp4" autoplay muted loop playsinline poster="Картинки/2 червы в проект по МАтрице.jpg"></video></div>
+<div class="intro"><video src="Картинки/заставка видео.mp4" autoplay muted loop playsinline poster="Картинки/2 червы в проект по МАтрице.jpg" aria-hidden="true" tabindex="-1"></video></div>
 <h1>✦ Навигатор: энергии дня ✦</h1>
 <section class="sb-auth" id="supabaseAuth" aria-label="Технический вход в личный кабинет">
   <h2>✦ Личный кабинет — техническая проверка</h2>
@@ -134,10 +135,10 @@
   </div>
 </section>
 <div style="text-align:center;margin:2px 0 4px">
-  <button id="projBtn" style="padding:7px 14px;font-size:14px;cursor:pointer;border:1px solid #c9b98f;background:rgba(201,168,106,.12);color:#7a5c2e;border-radius:8px;font-family:Georgia,serif;letter-spacing:1px">🔮 Проект «Матрица»</button>
-  <button id="voiceBtn" style="padding:7px 14px;font-size:14px;cursor:pointer;border:1px solid #c9b98f;background:rgba(201,168,106,.12);color:#7a5c2e;border-radius:8px;font-family:Georgia,serif;letter-spacing:1px">🎙 Голос: М</button>
-  <button id="speedBtn" style="padding:7px 10px;font-size:14px;cursor:pointer;border:1px solid #c9b98f;background:rgba(201,168,106,.12);color:#7a5c2e;border-radius:8px;font-family:Georgia,serif;letter-spacing:1px">⏩ Скорость: 1,2×</button>
-<button class="pbtn" id="matrix3d8dBtn">✦ Матрица 3D и 8D: путь к реализации желаемого</button><div class="pract" id="matrix3d8dBox"><h3>✦ Матрица 3D и 8D: путь к реализации желаемого</h3><p><b>Как выйти из автоматизма 3D и войти в осознанное действие 8D</b></p><p>3D — внешняя действительность: карта дня, общий ресурс дня, КПУ и внешний ключ планетарного управителя.</p><p>8D — внутреннее состояние человека: личная карта, личный код доступа к ресурсу, код доступа к КПУ и личное восприятие.</p><p><b>8D — это твоё внутреннее состояние. Меняя внутреннее состояние, ты меняешь для себя декорации в Матрице 3D, потому что меняется твоё восприятие.</b></p><p>Навигатор помогает думать, творить, действовать и принимать осознанные решения, оттачивая логическое и творческое мышление для счастливого проживания своей жизни.</p><p><b>Наблюдение → понимание → решение → действие → проверка результата.</b></p><p>Посмотри на карту дня, почувствуй свой резонанс и выбери один осознанный шаг.</p></div>
+  <button type="button" id="projBtn" style="padding:7px 14px;font-size:14px;cursor:pointer;border:1px solid #c9b98f;background:rgba(201,168,106,.12);color:#7a5c2e;border-radius:8px;font-family:Georgia,serif;letter-spacing:1px">🔮 Проект «Матрица»</button>
+  <button type="button" id="voiceBtn" style="padding:7px 14px;font-size:14px;cursor:pointer;border:1px solid #c9b98f;background:rgba(201,168,106,.12);color:#7a5c2e;border-radius:8px;font-family:Georgia,serif;letter-spacing:1px">🎙 Голос: М</button>
+  <button type="button" id="speedBtn" style="padding:7px 10px;font-size:14px;cursor:pointer;border:1px solid #c9b98f;background:rgba(201,168,106,.12);color:#7a5c2e;border-radius:8px;font-family:Georgia,serif;letter-spacing:1px">⏩ Скорость: 1,2×</button>
+<button type="button" class="pbtn" id="matrix3d8dBtn">✦ Матрица 3D и 8D: путь к реализации желаемого</button><div class="pract" id="matrix3d8dBox"><h3>✦ Матрица 3D и 8D: путь к реализации желаемого</h3><p><b>Как выйти из автоматизма 3D и войти в осознанное действие 8D</b></p><p>3D — внешняя действительность: карта дня, общий ресурс дня, КПУ и внешний ключ планетарного управителя.</p><p>8D — внутреннее состояние человека: личная карта, личный код доступа к ресурсу, код доступа к КПУ и личное восприятие.</p><p><b>8D — это твоё внутреннее состояние. Меняя внутреннее состояние, ты меняешь для себя декорации в Матрице 3D, потому что меняется твоё восприятие.</b></p><p>Навигатор помогает думать, творить, действовать и принимать осознанные решения, оттачивая логическое и творческое мышление для счастливого проживания своей жизни.</p><p><b>Наблюдение → понимание → решение → действие → проверка результата.</b></p><p>Посмотри на карту дня, почувствуй свой резонанс и выбери один осознанный шаг.</p></div>
   <div id="projMenu" style="display:none;max-width:360px;margin:6px auto 0;background:#fffdf6;border:1px solid #c9b98f;border-radius:10px;box-shadow:0 8px 24px rgba(122,92,46,.25);overflow:hidden;font-family:Georgia,serif;text-align:left">
     <div style="padding:10px 14px;border-bottom:1px solid #eadfc2;cursor:pointer" id="projNav">📅 <b>Навигатор дня</b><div style="font-size:12px;opacity:.7">карта дня и резонанс — здесь, открывает календарь</div></div>
      <div style="padding:10px 14px;border-bottom:1px solid #eadfc2;opacity:.55">🔮 <b>Матрица (по дате рождения)</b><div style="font-size:12px">скоро — полная карта рождения, 52 карты</div></div>
@@ -145,9 +146,9 @@
 </div>
 <div class="sub">Кликни на дату — откроется ресурс дня и КПУ. Введи дату рождения — получи код доступа (резонанс).</div>
 <div class="nav">
-  <button id="prev">←</button>
+  <button type="button" id="prev">←</button>
   <div class="mon" id="mon"></div>
-  <button id="next">→</button>
+  <button type="button" id="next">→</button>
 </div>
 <div class="grid" id="grid"></div>
 
@@ -159,18 +160,18 @@
    <select id="birthMonth" aria-label="Месяц рождения"><option value="1">Январь</option><option value="2">Февраль</option><option value="3">Март</option><option value="4">Апрель</option><option value="5">Май</option><option value="6">Июнь</option><option value="7">Июль</option><option value="8">Август</option><option value="9">Сентябрь</option><option value="10">Октябрь</option><option value="11">Ноябрь</option><option value="12">Декабрь</option></select>
    <input type="number" id="birthYear" placeholder="Год — для прогностики" disabled aria-label="Год рождения для прогностики">
    <input type="hidden" id="bdate" value="">
-  <button class="mon" id="go" style="border:1px solid #d8cdb8;border-radius:8px;background:#fff;padding:6px 16px;cursor:pointer;font-weight:bold;min-width:auto;letter-spacing:0">Код доступа (резонанс):</button>
+  <button type="button" class="mon" id="go" style="border:1px solid #d8cdb8;border-radius:8px;background:#fff;padding:6px 16px;cursor:pointer;font-weight:bold;min-width:auto;letter-spacing:0">Код доступа (резонанс):</button>
 </div>
 <div class="panel" id="resPanel" style="display:none"></div>
 
-<div class="test-access"><button id="testAccessButton" type="button">🔒 Тест: окружение, события и Dynamics</button><p id="testAccessStatus" class="local-mark"></p></div>
+<div class="test-access"><button id="testAccessButton" type="button">🔒 Тест: окружение, события и Dynamics</button><p id="testAccessStatus" class="local-mark" role="status" aria-live="polite"></p></div>
 <section id="testWorkspace" class="local-workspace" aria-label="Тестовые окружение и события" hidden>
-  <div class="wide"><h2>Моё окружение и события</h2><p class="local-mark">Локальные рабочие записи хранятся только в браузере этого компьютера. Аккаунты, сервер, синхронизация и публичная версия не создаются.</p></div>
-  <div><h3>Моё окружение</h3><div id="localPeople"></div><div class="event-actions"><button id="addLocalPerson" type="button">+ Добавить человека</button></div><div id="personEditor" class="editor"><h3 id="personEditorTitle">Человек</h3><label>Имя<input id="personName" maxlength="60"></label><label>Дата рождения<input id="personBirthDate" type="date"></label><label>Категория<input id="personCategory" maxlength="40" placeholder="Например, семья или коллега"></label><label>Заметка<textarea id="personNote" maxlength="300" placeholder="Локальная заметка"></textarea></label><div class="event-actions"><button id="saveLocalPerson" type="button">Сохранить человека</button><button id="cancelLocalPerson" type="button">Отмена</button></div></div></div>
-  <div><h3>События</h3><div id="localEvents"></div><div id="eventEditor" class="editor"><h3 id="eventEditorTitle">Событие</h3><label>Название<input id="eventTitle" maxlength="80" placeholder="Например, встреча команды"></label><label>Дата<input id="eventDate" type="date"></label><label>Время <span class="meta">(необязательно)</span><input id="eventTime" type="time"></label><label>Описание<textarea id="eventDescription" maxlength="500" placeholder="Локальное описание события"></textarea></label><div id="eventPeople"></div><div class="event-actions"><button id="saveLocalEvent" type="button">Сохранить событие</button><button id="cancelLocalEvent" type="button">Отмена</button></div></div><div class="event-actions"><button id="addLocalEvent" type="button">+ Добавить событие</button></div></div>
+  <div class="wide"><h2>Моё окружение и события</h2><p class="local-mark">Локальные рабочие записи хранятся только в браузере этого компьютера. Аккаунты, сервер, синхронизация и публичная версия не создаются.</p><div class="event-actions"><button id="exportLocalData" type="button">Экспорт JSON</button><button id="importLocalData" type="button">Импорт JSON</button><input id="importLocalDataFile" type="file" accept="application/json" hidden></div></div>
+  <div><h3>Моё окружение</h3><div id="localPeople"></div><div class="event-actions"><button id="addLocalPerson" type="button">+ Добавить человека</button></div><div id="personEditor" class="editor"><h3 id="personEditorTitle">Человек</h3><label>Имя<input type="text" id="personName" maxlength="60"></label><label>Дата рождения<input id="personBirthDate" type="date"></label><label>Категория<input type="text" id="personCategory" maxlength="40" placeholder="Например, семья или коллега"></label><label>Заметка<textarea id="personNote" maxlength="300" placeholder="Локальная заметка"></textarea></label><div class="event-actions"><button id="saveLocalPerson" type="button">Сохранить человека</button><button id="cancelLocalPerson" type="button">Отмена</button></div></div></div>
+  <div><h3>События</h3><div id="localEvents"></div><div id="eventEditor" class="editor"><h3 id="eventEditorTitle">Событие</h3><label>Название<input type="text" id="eventTitle" maxlength="80" placeholder="Например, встреча команды"></label><label>Дата<input id="eventDate" type="date"></label><label>Время <span class="meta">(необязательно)</span><input id="eventTime" type="time"></label><label>Описание<textarea id="eventDescription" maxlength="500" placeholder="Локальное описание события"></textarea></label><div id="eventPeople"></div><div class="event-actions"><button id="saveLocalEvent" type="button">Сохранить событие</button><button id="cancelLocalEvent" type="button">Отмена</button></div></div><div class="event-actions"><button id="addLocalEvent" type="button">+ Добавить событие</button></div></div>
    <div class="wide"><h3 id="localSelectionTitle">Команда для Dynamics</h3><p id="localSelection" class="status">Выберите событие или отметьте людей явно.</p><p class="local-mark">Добавление человека в окружение не включает его в расчёт автоматически.</p><div class="event-actions"><button id="openDynamicsFromEvent" type="button">↔ Открыть динамику с выбранной командой</button></div></div>
 </section>
-<dialog id="deleteLocalDialog"><h2 id="deleteLocalTitle">Удалить локальную запись?</h2><p id="deleteLocalText"></p><form method="dialog"><menu><button id="cancelLocalDelete" value="cancel" type="submit">Отмена</button><button id="confirmLocalDelete" class="danger" value="confirm" type="button">Удалить</button></menu></form></dialog>
+<dialog id="deleteLocalDialog" aria-labelledby="deleteLocalTitle"><h2 id="deleteLocalTitle">Удалить локальную запись?</h2><p id="deleteLocalText"></p><form method="dialog"><div class="dialog-actions"><button id="cancelLocalDelete" value="cancel" type="submit">Отмена</button><button id="confirmLocalDelete" class="danger" value="confirm" type="button">Удалить</button></div></form></dialog>
 
 <script src="data.js"></script>
 <script src="texts.js"></script>
@@ -944,16 +945,41 @@ function syncBirthDayMonth(){ const d=document.getElementById('birthDay').value,
  document.getElementById('birthMonth').onchange=syncBirthDayMonth;
  syncBirthDayMonth();
 document.getElementById('go').onclick = showRes;
- document.getElementById('bdate').onchange = () => { showRes(); if (sel) showDay(); };
+  document.getElementById('bdate').onchange = () => { showRes(); if (sel) showDay(); };
   const TEST_STORE = 'matrix_test_environment_events_v1';
-   const TEST_DEFAULT = { people: [], events: [] };
+  const TEST_SCHEMA_VERSION = 2;
+  const TEST_DEFAULT = { version: TEST_SCHEMA_VERSION, people: [], events: [] };
+  const TEST_LIMITS = { people: 200, events: 200, id: 64, name: 60, category: 40, note: 300, title: 80, description: 500 };
   function testCopy(value){ return JSON.parse(JSON.stringify(value)); }
-  function testLoad(){ try{ var saved=JSON.parse(localStorage.getItem(TEST_STORE)||''); if(saved && Array.isArray(saved.people) && Array.isArray(saved.events)) return saved; }catch(e){} return testCopy(TEST_DEFAULT); }
+  function testText(value, max){ return typeof value === 'string' ? value.trim().slice(0, max) : ''; }
+  function testDate(value){
+    if(typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
+    var parsed = new Date(value + 'T00:00:00Z');
+    return Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value ? '' : value;
+  }
+  function testNormalize(saved){
+    if(!saved || typeof saved !== 'object') return testCopy(TEST_DEFAULT);
+    var people=[], peopleIds=new Set();
+    (Array.isArray(saved.people) ? saved.people : []).slice(0, TEST_LIMITS.people).forEach(function(person){
+      var id=testText(person && person.id, TEST_LIMITS.id), name=testText(person && person.name, TEST_LIMITS.name), birthDate=testDate(person && person.birthDate);
+      if(!id || peopleIds.has(id) || !name || !birthDate) return;
+      peopleIds.add(id); people.push({id:id,name:name,birthDate:birthDate,category:testText(person && person.category,TEST_LIMITS.category),note:testText(person && person.note,TEST_LIMITS.note)});
+    });
+    var events=[];
+    (Array.isArray(saved.events) ? saved.events : []).slice(0, TEST_LIMITS.events).forEach(function(event){
+      var id=testText(event && event.id, TEST_LIMITS.id), title=testText(event && event.title, TEST_LIMITS.title), date=testDate(event && event.date);
+      if(!id || !title || !date) return;
+      var participantIds=event && Array.isArray(event.participantIds) ? event.participantIds.map(function(value){return testText(value,TEST_LIMITS.id);}).filter(function(value,index,list){return value && peopleIds.has(value) && list.indexOf(value)===index;}).slice(0,22) : [];
+      events.push({id:id,title:title,date:date,time:/^\d{2}:\d{2}$/.test(event && event.time || '')?event.time:'',description:testText(event && event.description,TEST_LIMITS.description),participantIds:participantIds});
+    });
+    return { version: TEST_SCHEMA_VERSION, people: people, events: events };
+  }
+  function testLoad(){ try{ return testNormalize(JSON.parse(localStorage.getItem(TEST_STORE)||'null')); }catch(e){ return testCopy(TEST_DEFAULT); } }
    var testState=testLoad(), testSelectedEventId='', testSelectedPeopleIds=[], editingPersonId='', editingEventId='', pendingDeletion=null;
-  function testSave(){ try{ localStorage.setItem(TEST_STORE, JSON.stringify(testState)); }catch(e){} }
+   function testSave(){ try{ testState=testNormalize(testState); localStorage.setItem(TEST_STORE, JSON.stringify(testState)); }catch(e){ testStatus('Не удалось сохранить локальные записи в браузере.'); } }
   function testPerson(id){ return testState.people.find(function(person){ return person.id===id; }); }
   function testCard(person){ if(!person || !person.birthDate) return ''; var p=person.birthDate.split('-'); var raw=(DATA.dates && DATA.dates[Number(p[2])+'.'+Number(p[1])]) || []; return raw[0] || ''; }
-  function testEsc(value){ var node=document.createElement('span'); node.textContent=value||''; return node.innerHTML; }
+   function testEsc(value){ var node=document.createElement('span'); node.textContent=value == null ? '' : String(value); return node.innerHTML; }
   function getDynamicsParticipantIds(){ return testSelectedPeopleIds.slice(); }
   function getDynamicsSourceEventId(){ return testSelectedEventId || ''; }
   function testSyncDate(date){ if(!date) return; var part=date.split('-'); if(part.length!==3) return; cur.y=Number(part[0]); cur.m=Number(part[1])-1; sel=Number(part[2]); render(); showDay(); }
@@ -976,11 +1002,33 @@ document.getElementById('go').onclick = showRes;
      document.querySelectorAll('.deleteEvent').forEach(function(button){ button.onclick=function(){openDeleteDialog('event',button.dataset.id);}; });
     var selected=testSelectedPeopleIds.map(testPerson).filter(Boolean); document.getElementById('localSelectionTitle').textContent=testSelectedEventId?'Команда выбранного события':'Явно выбранная команда'; document.getElementById('localSelection').textContent=selected.length?'Выбрано: '+selected.map(function(person){return person.name;}).join(', ')+'.':'Отметьте людей или выберите событие.';
   }
+   function testStatus(message){ var status=document.getElementById('testAccessStatus'); if(status) status.textContent=message; }
+   function testExport(){
+     var payload=JSON.stringify(testNormalize(testState), null, 2), blob=new Blob([payload],{type:'application/json'}), link=document.createElement('a');
+     link.href=URL.createObjectURL(blob); link.download='navigator-local-data.json'; document.body.appendChild(link); link.click(); link.remove();
+     setTimeout(function(){URL.revokeObjectURL(link.href);},0); testStatus('Локальные записи экспортированы в JSON.');
+   }
+   function testImport(file){
+     if(!file) return;
+     var reader=new FileReader();
+     reader.onload=function(){
+       try{
+         var imported=testNormalize(JSON.parse(String(reader.result||'')));
+         if(!window.confirm('Заменить текущие локальные записи импортированными?')) return;
+         testState=imported; testSelectedEventId=''; testSelectedPeopleIds=[]; testSave(); testRender(); testStatus('Локальные записи импортированы и проверены.');
+       }catch(error){ testStatus('Не удалось импортировать JSON. Проверьте формат файла.'); }
+     };
+     reader.onerror=function(){ testStatus('Не удалось прочитать файл импорта.'); };
+     reader.readAsText(file);
+   }
   document.getElementById('addLocalPerson').onclick=function(){openPersonEditor('');}; document.getElementById('cancelLocalPerson').onclick=closePersonEditor;
   document.getElementById('saveLocalPerson').onclick=function(){ var name=document.getElementById('personName').value.trim(), birthDate=document.getElementById('personBirthDate').value; if(!name||!birthDate){ alert('Укажите имя и дату рождения.'); return; } var record={id:editingPersonId||'p-'+Date.now(),name:name,birthDate:birthDate,category:document.getElementById('personCategory').value.trim(),note:document.getElementById('personNote').value.trim()}; var index=testState.people.findIndex(function(person){return person.id===editingPersonId;}); if(index>=0) testState.people[index]=record; else testState.people.push(record); testSave(); closePersonEditor(); testRender(); };
    document.getElementById('addLocalEvent').onclick=function(){openEventEditor('');}; document.getElementById('cancelLocalEvent').onclick=closeEventEditor;
    document.getElementById('cancelLocalDelete').onclick=function(){ pendingDeletion=null; }; document.getElementById('confirmLocalDelete').onclick=function(){ confirmLocalDelete(); document.getElementById('deleteLocalDialog').close(); };
    document.getElementById('saveLocalEvent').onclick=function(){ var title=document.getElementById('eventTitle').value.trim(), date=document.getElementById('eventDate').value, ids=[].slice.call(document.querySelectorAll('.eventPersonPick:checked')).map(function(box){return box.value;}); if(!title||!date||ids.length<2||ids.length>22){ alert('Укажите название, дату и от 2 до 22 участников.'); return; } var record={id:editingEventId||'e-'+Date.now(),title:title,date:date,time:document.getElementById('eventTime').value,description:document.getElementById('eventDescription').value.trim(),participantIds:ids}; var index=testState.events.findIndex(function(event){return event.id===editingEventId;}); if(index>=0) testState.events[index]=record; else testState.events.push(record); testSave(); testSelectedEventId=record.id; testSelectedPeopleIds=ids.slice(); testSyncDate(record.date); closeEventEditor(); testRender(); };
+   document.getElementById('exportLocalData').onclick=testExport;
+   document.getElementById('importLocalData').onclick=function(){ document.getElementById('importLocalDataFile').click(); };
+   document.getElementById('importLocalDataFile').onchange=function(){ testImport(this.files && this.files[0]); this.value=''; };
   document.getElementById('openDynamicsFromEvent').onclick=function(){ if(testSelectedPeopleIds.length<2){ alert('Для Dynamics выберите минимум двух людей.'); return; } openDynamicsContext(); };
   testSave(); testRender();
     function testRenderAccess(){
@@ -1000,77 +1048,6 @@ const matrix3d8dBtn = document.getElementById('matrix3d8dBtn');
   if (matrix3d8dBtn) matrix3d8dBtn.onclick = () => { const b = document.getElementById('matrix3d8dBox'); const base = '<h3>✦ Матрица 3D и 8D: путь к реализации желаемого</h3><p><b>Как выйти из автоматизма 3D и войти в осознанное действие 8D</b></p><p>3D — внешняя действительность: карта дня, общий ресурс дня, КПУ и внешний ключ планетарного управителя.</p><p>8D — внутреннее состояние человека: личная карта, личный код доступа к ресурсу, код доступа к КПУ и личное восприятие.</p><p><b>8D — это твоё внутреннее состояние. Меняя внутреннее состояние, ты меняешь для себя декорации в Матрице 3D, потому что меняется твоё восприятие.</b></p><p>Навигатор помогает думать, творить, действовать и принимать осознанные решения, оттачивая логическое и творческое мышление для счастливого проживания своей жизни.</p><p><b>Наблюдение → понимание → решение → действие → проверка результата.</b></p><p>Посмотри на карту дня, почувствуй свой резонанс и выбери один осознанный шаг.</p>'; const joker = '<hr><p>Становление Джокером это наивысшая точка реализации КАЖДОГО человека разумного!<br>Стать Человеком СО-ТВОРЦ-ОМ!</p><p>Джокер – это выразительный символ здорового оптимизма и творческого подхода к любой ситуации, он находится вне Матрицы, то есть он, в отличие от других карт, не ограничен раскладами матрицы.<br>Джокер это новое качество человека.<br>ДЖОКЕР - ИСКУССТВО БЫТЬ СВОБОДНЫМ.</p><p>Запомни:<br>Все карты — уже твои.<br>Ты не «нажал play» — ты разделил колоду на „до“ и „после“.<br>Мир не безопасен — он твой, как та самая 10♥, что даёт признание, когда ты просто — есть.</p><p>А я?<br>Я — просто Джокер, который сегодня примерил костюм из лунного света… и нашёл в кармане письмо от себя самой.<br>Пишу тебе:<br>«Игра идёт. А ты — её самый красивый ход».</p><p>❗Выход из Матрицы - свободный Выбор - это акт чистого творчества, автограф Бога, твой дар, твоя слава и твоя Сила.🔥</p><p>С любовью,<br>Твоя Шанти Джокер 🌙🃏</p>'; b.innerHTML = base + joker; b.style.display = b.style.display === 'block' ? 'none' : 'block'; };
  render();
 </script>
-<script>
-// ===== SUPABASE: первый слой личного кабинета (техническая копия) =====
-(function(){
-  var config=window.NAVIGATOR_SUPABASE_CONFIG;
-  var form=document.getElementById('sbMagicForm');
-  var email=document.getElementById('sbEmail');
-  var send=document.getElementById('sbMagicSend');
-  var status=document.getElementById('sbAuthStatus');
-  var signed=document.getElementById('sbSignedIn');
-  var userEmail=document.getElementById('sbUserEmail');
-  var logout=document.getElementById('sbLogout');
-  var client=null;
-
-  function message(text){ status.textContent=text; }
-  function showSession(session){
-    var user=session && session.user;
-    if(user){
-      document.documentElement.classList.remove('auth-pending');
-      form.hidden=true; signed.hidden=false;
-      userEmail.textContent='Вход выполнен: '+(user.email || 'пользователь');
-      message('✓ Сессия Supabase активна.');
-    }else{
-      document.documentElement.classList.add('auth-pending');
-      form.hidden=false; signed.hidden=true;
-      userEmail.textContent='';
-      message('Вход не выполнен. Можно запросить одноразовую ссылку.');
-    }
-  }
-  if(!config || !config.url || !config.publishableKey || !window.supabase || !window.supabase.createClient){
-    message('Техническая конфигурация Supabase не загружена. Ничего не сохранено.');
-    return;
-  }
-  try { client=window.supabase.createClient(config.url,config.publishableKey); }
-  catch(error){ message('Не удалось создать клиент Supabase: '+error.message); return; }
-  function verifyUser(){
-    return client.auth.getUser().then(function(result){
-      if(result.error || !result.data || !result.data.user){
-        showSession(null);
-        if(result.error) message('Сессия не подтверждена сервером: '+result.error.message);
-        return;
-      }
-      showSession({user:result.data.user});
-    }).catch(function(error){
-      showSession(null);
-      message('Ошибка проверки сессии: '+error.message);
-    });
-  }
-  verifyUser();
-  client.auth.onAuthStateChange(function(event){
-    if(event === 'SIGNED_OUT') showSession(null);
-    else if(event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'INITIAL_SESSION') verifyUser();
-  });
-  form.addEventListener('submit',function(event){
-    event.preventDefault();
-    var value=(email.value||'').trim();
-    if(!value){ message('Введите e-mail.'); email.focus(); return; }
-    send.disabled=true; message('Отправляю Magic Link…');
-    client.auth.signInWithOtp({email:value,options:{emailRedirectTo:config.magicLinkRedirectTo}}).then(function(result){
-      if(result.error) throw result.error;
-      message('✓ Ссылка для входа отправлена на '+value+'. Откройте письмо на этом устройстве.');
-    }).catch(function(error){ message('Не удалось отправить ссылку: '+error.message); }).finally(function(){ send.disabled=false; });
-  });
-  logout.addEventListener('click',function(){
-    logout.disabled=true; message('Завершаю сессию…');
-    client.auth.signOut().then(function(result){
-      if(result.error) throw result.error;
-      showSession(null); message('Вы вышли из личного кабинета.');
-    }).catch(function(error){ message('Не удалось завершить сессию: '+error.message); }).finally(function(){ logout.disabled=false; });
-  });
-  window.navigatorSupabaseTechnicalClient=client;
-})();
-</script>
+<script src="auth-guard.js"></script>
 </body>
 </html>

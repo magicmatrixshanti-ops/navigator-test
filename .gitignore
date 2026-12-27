@@ -2,3 +2,13 @@
 __pycache__/
 *.py[cod]
 index.html.bak-*
+
+# Node.js test and CI artefacts.
+node_modules/
+npm-debug.log*
+coverage/
+.nyc_output/
+
+# Local operating-system metadata.
+.DS_Store
+Thumbs.db

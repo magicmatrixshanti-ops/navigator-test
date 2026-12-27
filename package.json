@@ -1,0 +1,16 @@
+{
+  "name": "navigator-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static Navigator application with local Dynamics workspace",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "test:syntax": "node --test tests/standalone-scripts.test.js tests/inline-scripts.test.js",
+    "test:security": "node --test tests/security-regression.test.js",
+    "lint:html": "html-validate index.html group-dynamics/index.html"
+  },
+  "devDependencies": {
+    "html-validate": "11.30.0"
+  }
+}
