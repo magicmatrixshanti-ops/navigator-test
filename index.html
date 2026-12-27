@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -108,388 +108,15 @@
   .sb-auth .sb-user { font-size:13px; color:#654a20; }
   .sb-auth .sb-note { font-size:12px; color:#8a6b34; }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
 <script src="supabase-config.js"></script>
+<style>
+  html.auth-pending body > *:not(#supabaseAuth) { display:none !important; }
+  html.auth-pending #supabaseAuth { display:block !important; position:fixed; inset:50% auto auto 50%; transform:translate(-50%, -50%); width:min(620px, calc(100vw - 24px)); z-index:9999; margin:0; }
+</style>
+<script>document.documentElement.classList.add('auth-pending');</script>
 </head>
 <body>
-<script>
-// ===== ВХОД НА КУРС: кодовое слово, окна 9:00–10:00, 21:00–22:00 и 22:00–23:00 МСК =====
-(function(){
-  var WORDS = { '2026-10-22': 'Начало 3 курса 8D-реальность «Квантовый Пульт: Материализация»', '2026-10-23': 'туз трефы', '2026-10-24': 'Король червы', '2026-10-25': 'Дама червы', '2026-10-26': 'Валет червы', '2026-10-27': '10 червы', '2026-10-28': '9 червы', '2026-10-29': '8 червы', '2026-10-30': '7 червы', '2026-10-31': '6 червы', '2026-11-01': '8 бубен', '2026-11-02': '7 бубен', '2026-11-03': '6 бубен', '2026-11-04': '5 бубен', '2026-11-05': '4 бубен', '2026-11-06': '3 бубен', '2026-11-07': '2 бубен', '2026-11-08': 'Туз бубен', '2026-11-09': 'Король трефы', '2026-11-10': 'Дама трефы', '2026-11-11': 'Валет трефы', '2026-11-12': '10 трефы', '2026-11-13': '9 трефы', '2026-11-14': '8 трефы', '2026-11-15': '7 трефы', '2026-11-16': '6 трефы', '2026-11-17': '5 трефы', '2026-11-18': '4 трефы', '2026-11-19': '3 трефы', '2026-11-20': '2 трефы', '2026-11-21': 'Туз трефы', '2026-11-22': 'Король червы', '2026-11-23': 'Дама червы', '2026-11-24': 'Валет червы', '2026-11-25': '10 червы', '2026-11-26': '9 червы', '2026-11-27': '8 червы', '2026-11-28': '7 червы', '2026-11-29': '6 червы', '2026-11-30': '5 червы', '2026-12-01': '6 бубен',
-  '2026-12-02': '5 бубен',
-  '2026-12-03': '4 бубен',
-  '2026-12-04': '3 бубен',
-  '2026-12-05': '2 бубен',
-  '2026-12-06': 'Туз бубен',
-  '2026-12-07': 'Король трефы',
-  '2026-12-08': 'Дама трефы',
-  '2026-12-09': 'Валет трефы',
-  '2026-12-10': '10 трефы',
-  '2026-12-11': '9 трефы',
-  '2026-12-12': '8 трефы',
-  '2026-12-13': '7 трефы',
-  '2026-12-14': '6 трефы',
-  '2026-12-15': '5 трефы',
-  '2026-12-16': '4 трефы',
-  '2026-12-17': '3 трефы',
-  '2026-12-18': '2 трефы',
-  '2026-12-19': 'Туз трефы',
-  '2026-12-20': 'Король червы',
-  '2026-12-21': 'Дама червы',
-  '2026-12-22': 'Валет червы',
-  '2026-12-23': '10 червы',
-  '2026-12-24': '9 червы',
-  '2026-12-25': '8 червы',
-  '2026-12-26': '7 червы',
-  '2026-12-27': '6 червы',
-  '2026-12-28': '5 червы',
-  '2026-12-29': '4 червы',
-  '2026-12-30': '3 червы',
-  '2026-12-31': '2 червы',
-  '2027-01-01': '2 червы',
-  '2027-01-02': 'Туз червы',
-  '2027-01-03': 'Король пики',
-  '2027-01-04': 'Дама пики',
-  '2027-01-05': 'Валет пики',
-  '2027-01-06': '10 пики',
-  '2027-01-07': '9 пики',
-  '2027-01-08': '8 пики',
-  '2027-01-09': '7 пики',
-  '2027-01-10': '6 пики',
-  '2027-01-11': '5 пики',
-  '2027-01-12': '4 пики',
-  '2027-01-13': '3 пики',
-  '2027-01-14': '2 пики',
-  '2027-01-15': 'Туз пики',
-  '2027-01-16': 'Король бубен',
-  '2027-01-17': 'Дама бубен',
-  '2027-01-18': 'Валет бубен',
-  '2027-01-19': '10 бубен',
-  '2027-01-20': '9 бубен',
-  '2027-01-21': '8 бубен',
-  '2027-01-22': '7 бубен',
-  '2027-01-23': '6 бубен',
-  '2027-01-24': '5 бубен',
-  '2027-01-25': '4 бубен',
-  '2027-01-26': '3 бубен',
-  '2027-01-27': '2 бубен',
-  '2027-01-28': 'Туз бубен',
-  '2027-01-29': 'Король трефы',
-  '2027-01-30': 'Дама трефы',
-  '2027-01-31': 'Валет трефы',
-  '2027-02-01': 'Король пики',
-  '2027-02-02': 'Дама пики',
-  '2027-02-03': 'Валет пики',
-  '2027-02-04': '10 пики',
-  '2027-02-05': '9 пики',
-  '2027-02-06': '8 пики',
-  '2027-02-07': '7 пики',
-  '2027-02-08': '6 пики',
-  '2027-02-09': '5 пики',
-  '2027-02-10': '4 пики',
-  '2027-02-11': '3 пики',
-  '2027-02-12': '2 пики',
-  '2027-02-13': 'Туз пики',
-  '2027-02-14': 'Король бубен',
-  '2027-02-15': 'Дама бубен',
-  '2027-02-16': 'Валет бубен',
-  '2027-02-17': '10 бубен',
-  '2027-02-18': '9 бубен',
-  '2027-02-19': '8 бубен',
-  '2027-02-20': '7 бубен',
-  '2027-02-21': '6 бубен',
-  '2027-02-22': '5 бубен',
-  '2027-02-23': '4 бубен',
-  '2027-02-24': '3 бубен',
-  '2027-02-25': '2 бубен',
-  '2027-02-26': 'Туз бубен',
-  '2027-02-27': 'Король трефы',
-  '2027-02-28': 'Дама трефы',
-  '2027-03-01': 'Валет пики',
-  '2027-03-02': '10 пики',
-  '2027-03-03': '9 пики',
-  '2027-03-04': '8 пики',
-  '2027-03-05': '7 пики',
-  '2027-03-06': '6 пики',
-  '2027-03-07': '5 пики',
-  '2027-03-08': '4 пики',
-  '2027-03-09': '3 пики',
-  '2027-03-10': '2 пики',
-  '2027-03-11': 'Туз пики',
-  '2027-03-12': 'Король бубен',
-  '2027-03-13': 'Дама бубен',
-  '2027-03-14': 'Валет бубен',
-  '2027-03-15': '10 бубен',
-  '2027-03-16': '9 бубен',
-  '2027-03-17': '8 бубен',
-  '2027-03-18': '7 бубен',
-  '2027-03-19': '6 бубен',
-  '2027-03-20': '5 бубен',
-  '2027-03-21': '4 бубен',
-  '2027-03-22': '3 бубен',
-  '2027-03-23': '2 бубен',
-  '2027-03-24': 'Туз бубен',
-  '2027-03-25': 'Король трефы',
-  '2027-03-26': 'Дама трефы',
-  '2027-03-27': 'Валет трефы',
-  '2027-03-28': '10 трефы',
-  '2027-03-29': '9 трефы',
-  '2027-03-30': '8 трефы',
-  '2027-03-31': '7 трефы',
-  '2027-04-01': '9 пики',
-  '2027-04-02': '8 пики',
-  '2027-04-03': '7 пики',
-  '2027-04-04': '6 пики',
-  '2027-04-05': '5 пики',
-  '2027-04-06': '4 пики',
-  '2027-04-07': '3 пики',
-  '2027-04-08': '2 пики',
-  '2027-04-09': 'Туз пики',
-  '2027-04-10': 'Король бубен',
-  '2027-04-11': 'Дама бубен',
-  '2027-04-12': 'Валет бубен',
-  '2027-04-13': '10 бубен',
-  '2027-04-14': '9 бубен',
-  '2027-04-15': '8 бубен',
-  '2027-04-16': '7 бубен',
-  '2027-04-17': '6 бубен',
-  '2027-04-18': '5 бубен',
-  '2027-04-19': '4 бубен',
-  '2027-04-20': '3 бубен',
-  '2027-04-21': '2 бубен',
-  '2027-04-22': 'Туз бубен',
-  '2027-04-23': 'Король трефы',
-  '2027-04-24': 'Дама трефы',
-  '2027-04-25': 'Валет трефы',
-  '2027-04-26': '10 трефы',
-  '2027-04-27': '9 трефы',
-  '2027-04-28': '8 трефы',
-  '2027-04-29': '7 трефы',
-  '2027-04-30': '6 трефы',
-  '2027-05-01': '7 пики',
-  '2027-05-02': '6 пики',
-  '2027-05-03': '5 пики',
-  '2027-05-04': '4 пики',
-  '2027-05-05': '3 пики',
-  '2027-05-06': '2 пики',
-  '2027-05-07': 'Туз пики',
-  '2027-05-08': 'Король бубен',
-  '2027-05-09': 'Дама бубен',
-  '2027-05-10': 'Валет бубен',
-  '2027-05-11': '10 бубен',
-  '2027-05-12': '9 бубен',
-  '2027-05-13': '8 бубен',
-  '2027-05-14': '7 бубен',
-  '2027-05-15': '6 бубен',
-  '2027-05-16': '5 бубен',
-  '2027-05-17': '4 бубен',
-  '2027-05-18': '3 бубен',
-  '2027-05-19': '2 бубен',
-  '2027-05-20': 'Туз бубен',
-  '2027-05-21': 'Король трефы',
-  '2027-05-22': 'Дама трефы',
-  '2027-05-23': 'Валет трефы',
-  '2027-05-24': '10 трефы',
-  '2027-05-25': '9 трефы',
-  '2027-05-26': '8 трефы',
-  '2027-05-27': '7 трефы',
-  '2027-05-28': '6 трефы',
-  '2027-05-29': '5 трефы',
-  '2027-05-30': '4 трефы',
-  '2027-05-31': '3 трефы',
-  '2027-06-01': '5 пики',
-  '2027-06-02': '4 пики',
-  '2027-06-03': '3 пики',
-  '2027-06-04': '2 пики',
-  '2027-06-05': 'Туз пики',
-  '2027-06-06': 'Король бубен',
-  '2027-06-07': 'Дама бубен',
-  '2027-06-08': 'Валет бубен',
-  '2027-06-09': '10 бубен',
-  '2027-06-10': '9 бубен',
-  '2027-06-11': '8 бубен',
-  '2027-06-12': '7 бубен',
-  '2027-06-13': '6 бубен',
-  '2027-06-14': '5 бубен',
-  '2027-06-15': '4 бубен',
-  '2027-06-16': '3 бубен',
-  '2027-06-17': '2 бубен',
-  '2027-06-18': 'Туз бубен',
-  '2027-06-19': 'Король трефы',
-  '2027-06-20': 'Дама трефы',
-  '2027-06-21': 'Валет трефы',
-  '2027-06-22': '10 трефы',
-  '2027-06-23': '9 трефы',
-  '2027-06-24': '8 трефы',
-  '2027-06-25': '7 трефы',
-  '2027-06-26': '6 трефы',
-  '2027-06-27': '5 трефы',
-  '2027-06-28': '4 трефы',
-  '2027-06-29': '3 трефы',
-  '2027-06-30': '2 трефы',
-  '2027-07-01': '3 пики',
-  '2027-07-02': '2 пики',
-  '2027-07-03': 'Туз пики',
-  '2027-07-04': 'Король бубен',
-  '2027-07-05': 'Дама бубен',
-  '2027-07-06': 'Валет бубен',
-  '2027-07-07': '10 бубен',
-  '2027-07-08': '9 бубен',
-  '2027-07-09': '8 бубен',
-  '2027-07-10': '7 бубен',
-  '2027-07-11': '6 бубен',
-  '2027-07-12': '5 бубен',
-  '2027-07-13': '4 бубен',
-  '2027-07-14': '3 бубен',
-  '2027-07-15': '2 бубен',
-  '2027-07-16': 'Туз бубен',
-  '2027-07-17': 'Король трефы',
-  '2027-07-18': 'Дама трефы',
-  '2027-07-19': 'Валет трефы',
-  '2027-07-20': '10 трефы',
-  '2027-07-21': '9 трефы',
-  '2027-07-22': '8 трефы',
-  '2027-07-23': '7 трефы',
-  '2027-07-24': '6 трефы',
-  '2027-07-25': '5 трефы',
-  '2027-07-26': '4 трефы',
-  '2027-07-27': '3 трефы',
-  '2027-07-28': '2 трефы',
-  '2027-07-29': 'Туз трефы',
-  '2027-07-30': 'Король червы',
-  '2027-07-31': 'Дама червы',
-  '2027-08-01': 'Туз пики',
-  '2027-08-02': 'Король бубен',
-  '2027-08-03': '2 червы',
-  '2027-08-04': 'Валет бубен',
-  '2027-08-05': 'Дама бубен',
-  '2027-08-06': '9 бубен',
-  '2027-08-07': '8 бубен',
-  '2027-08-08': '7 бубен',
-  '2027-08-09': '6 бубен',
-  '2027-08-10': '5 бубен',
-  '2027-08-11': '4 бубен',
-  '2027-08-12': '3 бубен',
-  '2027-08-13': '2 бубен',
-  '2027-08-14': 'Туз бубен',
-  '2027-08-15': 'Король трефы',
-  '2027-08-16': 'Дама трефы',
-  '2027-08-17': 'Валет трефы',
-  '2027-08-18': '10 трефы',
-  '2027-08-19': '9 трефы',
-  '2027-08-20': '8 трефы',
-  '2027-08-21': '7 трефы',
-  '2027-08-22': '6 трефы',
-  '2027-08-23': '5 трефы',
-  '2027-08-24': '4 трефы',
-  '2027-08-25': '3 трефы',
-  '2027-08-26': '2 трефы',
-  '2027-08-27': 'Туз трефы',
-  '2027-08-28': 'Король червы',
-  '2027-08-29': 'Дама червы',
-  '2027-08-30': 'Валет червы',
-  '2027-08-31': '10 червы',
-  '2027-09-01': 'Дама бубен',
-  '2027-09-02': 'Валет бубен',
-  '2027-09-03': '10 бубен',
-  '2027-09-04': '9 бубен',
-  '2027-09-05': '8 бубен',
-  '2027-09-06': '7 бубен',
-  '2027-09-07': '6 бубен',
-  '2027-09-08': '5 бубен',
-  '2027-09-09': '4 бубен',
-  '2027-09-10': '3 бубен',
-  '2027-09-11': '2 бубен',
-  '2027-09-12': 'Туз бубен',
-  '2027-09-13': 'Король трефы',
-  '2027-09-14': 'Дама трефы',
-  '2027-09-15': 'Валет трефы',
-  '2027-09-16': '10 трефы',
-  '2027-09-17': '9 трефы',
-  '2027-09-18': '8 трефы',
-  '2027-09-19': '7 трефы',
-  '2027-09-20': '6 трефы',
-  '2027-09-21': '5 трефы',
-  '2027-09-22': '4 трефы',
-  '2027-09-23': '3 трефы',
-  '2027-09-24': '2 трефы',
-  '2027-09-25': 'Туз трефы',
-  '2027-09-26': 'Король червы',
-  '2027-09-27': 'Дама червы',
-  '2027-09-28': 'Валет червы',
-  '2027-09-29': '10 червы',
-  '2027-09-30': '9 червы',
-  '2027-10-01': '10 бубен',
-  '2027-10-02': '9 бубен',
-  '2027-10-03': '8 бубен',
-  '2027-10-04': '7 бубен',
-  '2027-10-05': '6 бубен',
-  '2027-10-06': '5 бубен',
-  '2027-10-07': '4 бубен',
-  '2027-10-08': '3 бубен',
-  '2027-10-09': '2 бубен',
-  '2027-10-10': 'Туз бубен',
-  '2027-10-11': 'Король трефы',
-  '2027-10-12': 'Дама трефы',
-  '2027-10-13': 'Валет трефы',
-  '2027-10-14': '10 трефы',
-  '2027-10-15': '9 трефы',
-  '2027-10-16': '8 трефы',
-  '2027-10-17': '7 трефы',
-  '2027-10-18': '6 трефы',
-  '2027-10-19': '5 трефы',
-  '2027-10-20': '4 трефы',
-  '2027-10-21': '3 трефы',
-  '2027-10-22': '2 трефы'
-};
-  function win(d){ // окна входа по Москве: 9–10, 21–22 и 22–23
-    var h = d.getHours();
-    if (d.getFullYear() === 2026 && (d.getMonth() + 1) === 10 && d.getDate() === 22) return true; // 22.10 — вход открыт весь день (демо)
-    return (h >= 9 && h < 10) || (h >= 21 && h < 23);
-  }
-  function norm(s){ return String(s).toLowerCase().replace(/[«»"'’:!:,\-—]/g,'').replace(/\s+/g,' ').trim(); }
-  function msk(){ return new Date(Date.now() + (new Date().getTimezoneOffset() + 180) * 60000); }
-  function dkey(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-  var force = location.hash === '#вход'; // тест входа даже для мастера
-  var master = false;
-  try { master = !!localStorage.getItem('matr_test_master') || !!localStorage.getItem('matr_test_master_date'); } catch(e){}
-  var entered = null;
-  try { entered = localStorage.getItem('matr_test_gate'); } catch(e){}
-  if (!force && (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || master)) return; // тестовый адрес: на своём ПК и в режиме Создателя вход не спрашиваем
-  var d = msk(), dk = dkey(d), nextDate = new Date(d.getTime());
-  nextDate.setDate(nextDate.getDate() + 1);
-  var nextDk = dkey(nextDate), eveningNext = d.getHours() >= 22 && d.getHours() < 23;
-  var accessKey = eveningNext ? nextDk : dk, word = WORDS[accessKey] || '';
-  var ov = document.createElement('div');
-  ov.id = 'gateBox';
-  ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 15% 8%,#fffdf7,transparent 55%),linear-gradient(#faf6f0,#f1e7d3);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Georgia,serif';
-  ov.innerHTML = '<div style="max-width:400px;width:100%;background:#fff;border:2px solid #c9b98f;border-radius:14px;box-shadow:0 12px 40px rgba(122,92,46,.3);padding:26px 22px;text-align:center">' +
-    '<div style="font-size:30px;margin-bottom:6px">✦</div>' +
-    '<div style="font-size:19px;color:#7a5c2e;letter-spacing:1.5px;margin-bottom:10px">Навигатор по Матрице</div>' +
-    '<div style="font-size:14px;line-height:1.5;color:#5a5040;margin-bottom:14px">Приложение для участников курса.<br>Вход — по кодовому слову из чата:<br><b>9:00–10:00</b> — код текущего дня;<br><b>21:00–22:00</b> — код текущего дня;<br><b>22:00–23:00</b> — код следующего дня по Москве.</div>' +
-    '<input id="gateIn" placeholder="Кодовое слово" style="font-family:Georgia,serif;font-size:16px;width:100%;padding:10px 12px;border:1px solid #d8cdb8;border-radius:8px;background:#fffdf7;margin-bottom:10px;text-align:center">' +
-    '<button id="gateBtn" style="font-family:Georgia,serif;font-size:15px;width:100%;padding:10px;border:1px solid #b89a5e;background:#f3e8d2;color:#7a5c2e;font-weight:bold;border-radius:8px;cursor:pointer">Открыть навигатор</button>' +
-    '<div id="gateMsg" style="font-size:13.5px;color:#a8452a;margin-top:10px;min-height:18px"></div>' +
-    '</div>';
-  document.addEventListener('DOMContentLoaded', function(){ document.body.appendChild(ov); });
-  if (document.body) document.body.appendChild(ov);
-  function tryOpen(){
-    var v = (document.getElementById('gateIn').value || '').trim().toLowerCase();
-    var msg = document.getElementById('gateMsg');
-    if (norm(v) === 'создатель') { try { localStorage.setItem('matr_test_master','1'); localStorage.setItem('matr_test_master_date', dk); } catch(e){} ov.parentNode.removeChild(ov); return; } // слово мастера — вход всегда и везде
-    if (!word) { msg.textContent = eveningNext ? 'Код на следующий день ещё не подготовлен' : 'Сегодня вход закрыт — нет кодового слова.'; return; }
-    var h = d.getHours();
-    if (!win(d)) { msg.textContent = 'Окно входа: 9:00–10:00 и 21:00–22:00 — код текущего дня; 22:00–23:00 — код следующего дня по Москве.'; return; }
-    if (norm(v) !== norm(word)) { msg.textContent = 'Кодовое слово не подошло. Проверьте чат.'; return; }
-    try { localStorage.setItem('matr_test_gate', accessKey); } catch(e){}
-    ov.parentNode.removeChild(ov);
-  }
-  setTimeout(function(){
-    var b = document.getElementById('gateBtn'); if (b) b.onclick = tryOpen;
-    var i = document.getElementById('gateIn'); if (i) i.onkeydown = function(e){ if (e.key === 'Enter') tryOpen(); };
-  }, 50);
-})();
-</script>
 <div class="intro"><video src="Картинки/заставка видео.mp4" autoplay muted loop playsinline poster="Картинки/2 червы в проект по МАтрице.jpg"></video></div>
 <h1>✦ Навигатор: энергии дня ✦</h1>
 <section class="sb-auth" id="supabaseAuth" aria-label="Технический вход в личный кабинет">
@@ -513,12 +140,8 @@
 <button class="pbtn" id="matrix3d8dBtn">✦ Матрица 3D и 8D: путь к реализации желаемого</button><div class="pract" id="matrix3d8dBox"><h3>✦ Матрица 3D и 8D: путь к реализации желаемого</h3><p><b>Как выйти из автоматизма 3D и войти в осознанное действие 8D</b></p><p>3D — внешняя действительность: карта дня, общий ресурс дня, КПУ и внешний ключ планетарного управителя.</p><p>8D — внутреннее состояние человека: личная карта, личный код доступа к ресурсу, код доступа к КПУ и личное восприятие.</p><p><b>8D — это твоё внутреннее состояние. Меняя внутреннее состояние, ты меняешь для себя декорации в Матрице 3D, потому что меняется твоё восприятие.</b></p><p>Навигатор помогает думать, творить, действовать и принимать осознанные решения, оттачивая логическое и творческое мышление для счастливого проживания своей жизни.</p><p><b>Наблюдение → понимание → решение → действие → проверка результата.</b></p><p>Посмотри на карту дня, почувствуй свой резонанс и выбери один осознанный шаг.</p></div>
   <div id="projMenu" style="display:none;max-width:360px;margin:6px auto 0;background:#fffdf6;border:1px solid #c9b98f;border-radius:10px;box-shadow:0 8px 24px rgba(122,92,46,.25);overflow:hidden;font-family:Georgia,serif;text-align:left">
     <div style="padding:10px 14px;border-bottom:1px solid #eadfc2;cursor:pointer" id="projNav">📅 <b>Навигатор дня</b><div style="font-size:12px;opacity:.7">карта дня и резонанс — здесь, открывает календарь</div></div>
-    <div style="padding:10px 14px;border-bottom:1px solid #eadfc2;opacity:.55">🔮 <b>Матрица (по дате рождения)</b><div style="font-size:12px">скоро — полная карта рождения, 52 карты</div></div>
-    <div id="projDates" style="padding:10px 14px;cursor:pointer">📅 <b>Даты — для Шанти</b><div style="font-size:12px;opacity:.7">раскрытие дня по дате (28.06, 20.10…)</div></div>
-     <div id="projMaster" style="padding:10px 14px;cursor:pointer;border-bottom:1px solid #eadfc2">🎴 <b>Карты — для Шанти</b><div style="font-size:12px;opacity:.7">кабинет мастера — наполнение карт по капельке</div></div>
-     <div id="projAudio" style="padding:10px 14px;cursor:pointer">🎙 <b>Аудио — для Шанти</b><div style="font-size:12px;opacity:.7">говоришь интерпретацию — идёт запись голоса + текст</div></div>
-     <div id="projAudioCatalog" style="padding:10px 14px;cursor:pointer;border-top:1px solid #eadfc2">📚 <b>Каталог аудио по картам</b><div style="font-size:12px;opacity:.7">52 карты — записано ядро или ещё нет</div></div>
-   </div>
+     <div style="padding:10px 14px;border-bottom:1px solid #eadfc2;opacity:.55">🔮 <b>Матрица (по дате рождения)</b><div style="font-size:12px">скоро — полная карта рождения, 52 карты</div></div>
+  </div>
 </div>
 <div class="sub">Кликни на дату — откроется ресурс дня и КПУ. Введи дату рождения — получи код доступа (резонанс).</div>
 <div class="nav">
@@ -670,9 +293,7 @@ function activePer(bk, tNow) {
   }
   return null;
 }
- function masterUI(){
-   try{ return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !!localStorage.getItem('matr_test_master') || !!localStorage.getItem('matr_test_master_date'); }catch(e){ return /^(localhost|127\.0\.0\.1)$/.test(location.hostname); }
-  }
+ function masterUI(){ return false; }
  function openDynamicsContext(){
    const participantIds = getDynamicsParticipantIds();
    if (participantIds.length < 2 || participantIds.length > 22) {
@@ -693,10 +314,6 @@ function activePer(bk, tNow) {
   suf = suf || '';
    const per = bk ? activePer(bk) : null;
     let h = '<button class="pbtn" id="dbtn' + suf + '">⇩ Подробнее</button>' + (masterUI() ? '<button id="mbtn' + suf + '" style="margin-left:8px;padding:7px 11px;font-size:13px;opacity:.7;cursor:pointer;border:1px dashed #888;background:none;color:inherit" title="Кабинет мастера">✎ Для Шанти</button><button id="audbtn' + suf + '" style="margin-left:8px;padding:7px 11px;font-size:13px;opacity:.7;cursor:pointer;border:1px dashed #888;background:none;color:inherit" title="Записать голос — дата и карта подставятся сами">🎙 Записать голос</button><button id="dynbtn' + suf + '" style="margin-left:8px;padding:7px 11px;font-size:13px;opacity:.8;cursor:pointer;border:1px dashed #7651a5;background:none;color:inherit" title="Открыть локальную динамику отношений">↔ Динамика отношений</button>' : '') + '<div class="pract" id="moreBox' + suf + '">';
-  const md = (cardName && window.masterData) ? window.masterData(cardName) : null;
-  if (md && (md.desc || md.sym)) h += '<div style="border-left:3px solid #c9a86a;padding:8px 12px;margin:0 0 10px;background:rgba(201,168,106,.08)"><b>✨ Раскрытие карты: ' + rus(cardName) + ' — от Шанти</b><br>' + (md.sym ? md.sym.replace(/\n/g, '<br>') + '<br>' : '') + md.desc.replace(/\n/g, '<br>') + '</div>';
-  const mdD = (dateKey && window.masterDataDate) ? window.masterDataDate(dateKey) : null;
-  if (mdD && (mdD.desc || mdD.sym || mdD.res)) { const dkDisp = dateKey.replace(/^(\d+)\.(\d+)$/, function(_, d, mo) { return d + '.' + ('0' + mo).slice(-2); }); h += '<div style="border-left:3px solid #c9a86a;padding:8px 12px;margin:0 0 10px;background:rgba(201,168,106,.08)"><b>✨ Раскрытие дня ' + dkDisp + ' — от Шанти</b><br>' + (mdD.sym ? mdD.sym.replace(/\n/g, '<br>') + '<br>' : '') + mdD.desc.replace(/\n/g, '<br>') + (mdD.res ? '<br><br><b>🔑 Код доступа (резонанс):</b> ' + mdD.res.replace(/\n/g, '<br>') : '') + '</div>'; }
   if (!bk) h += 'Введите дату рождения — и здесь откроется ваш текущий период и задачи этого времени.';
   else if (!per) h += 'Периоды для этой даты пока не найдены.';
   else h += '<b>Сейчас у вас период: ' + per.name + ' (' + per.range + ')</b><br>' + per.text;
@@ -906,8 +523,6 @@ function playVoice(src) {
     const b = document.getElementById('moreBox');
     b.style.display = b.style.display === 'block' ? 'none' : 'block';
   };
-  const mb = document.getElementById('mbtn');
-  if (mb) mb.onclick = () => openMaster(dkey, 'dates');
    const ab = document.getElementById('audbtn');
    if (ab) ab.onclick = () => openAudio();
    const dyn = document.getElementById('dynbtn');
@@ -1066,8 +681,6 @@ function showRes() {
     const b = document.getElementById('moreBox2');
     b.style.display = b.style.display === 'block' ? 'none' : 'block';
   };
-  const mb2 = document.getElementById('mbtn2');
-  if (mb2) mb2.onclick = () => openMaster(bk, 'dates');
    const ab2 = document.getElementById('audbtn2');
    if (ab2) ab2.onclick = () => openAudio();
    const dyn2 = document.getElementById('dynbtn2');
@@ -1097,67 +710,6 @@ function showRes() {
   };
 }
 
-// ===== КАБИНЕТ МАСТЕРА (секретный режим: Ctrl+Shift+M, пароль «шанти») =====
-(function(){
-  var LS='matr_test_master', LSD='matr_test_master_date';
-  function load(k){ try{ return JSON.parse(localStorage.getItem(k)||'{}'); }catch(e){ return {}; } }
-  function save(k,o){ try{ localStorage.setItem(k, JSON.stringify(o)); }catch(e){ alert('Не удалось сохранить: хранилище браузера недоступно'); } }
-  window.masterData=function(card){ return card?(load(LS)[card]||null):null; };
-  window.masterDataDate=function(dk){ return dk?(load(LSD)[dk]||null):null; };
-   function isMaster(){
-     try{
-       return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !!localStorage.getItem(LS) || !!localStorage.getItem(LSD);
-     }catch(e){ return /^(localhost|127\.0\.0\.1)$/.test(location.hostname); }
-   }
-  function allDates(){ var a=[],MD=[31,28,31,30,31,30,31,31,30,31,30,31]; for(var m=1;m<=12;m++)for(var d=1;d<=MD[m-1];d++)a.push(d+'.'+m); return a; }
-  window.openMaster=function(card, mode){
-    if(document.getElementById('mstOverlay')) return;
-    if(!isMaster()){ // кабинет закрыт паролем — для участников кнопка не работает
-      var p=prompt('Кабинет мастера.\nВведите пароль:');
-      if(p===null) return;
-      if(String(p).trim()!=='создатель'){ alert('Неверный пароль'); return; }
-      try{ localStorage.setItem(LS,'1'); }catch(e){}
-    }
-    mode=(mode==='dates')?'dates':'cards';
-    var ls=(mode==='dates')?LSD:LS;
-    var db=load(ls);
-    var items=(mode==='dates')?allDates():Object.keys(DATA.cards);
-    var ov=document.createElement('div'); ov.id='mstOverlay';
-    ov.style.cssText='position:fixed;inset:0;background:#14141f;color:#eee;z-index:99;font-family:Georgia,serif;overflow:auto;padding:20px';
-    ov.innerHTML='<div style="max-width:660px;margin:0 auto">'+
-      '<h2 style="text-align:center">✦ Кабинет мастера ✦</h2>'+
-      '<div style="text-align:center;margin-bottom:8px">'+
-      '<button id="mstModeD" style="padding:7px 16px;margin:2px;cursor:pointer;font-family:Georgia,serif;'+(mode==='dates'?'background:#c9a86a;color:#14141f':'background:#222;color:#eee')+'">📅 Даты</button>'+
-      '<button id="mstModeC" style="padding:7px 16px;margin:2px;cursor:pointer;font-family:Georgia,serif;'+(mode==='cards'?'background:#c9a86a;color:#14141f':'background:#222;color:#eee')+'">🎴 Карты</button></div>'+
-      '<div style="text-align:center;margin-bottom:10px">Заполнено: <b id="mstCnt"></b> из '+items.length+(mode==='dates'?' дат':' карт')+'</div>'+
-      '<div style="margin:8px 0"><select id="mstSel" style="width:100%;padding:8px;background:#222;color:#eee;border:1px solid #555;font-size:15px"></select></div>'+
-      '<div style="margin:6px 0"><div style="font-size:13px;color:#9aa">Символы</div><textarea id="mstSym" rows="3" style="width:100%;box-sizing:border-box;background:#1d1d2c;color:#eee;border:1px solid #555;padding:8px;font-size:14px"></textarea></div>'+
-      '<div style="margin:6px 0"><div style="font-size:13px;color:#9aa">Описание (для кнопки «Подробнее»)</div><textarea id="mstDesc" rows="5" style="width:100%;box-sizing:border-box;background:#1d1d2c;color:#eee;border:1px solid #555;padding:8px;font-size:14px"></textarea></div>'+
-      '<div style="margin:6px 0"><div style="font-size:13px;color:#9aa">🔑 Код доступа (резонанс дня) — необязательно</div><textarea id="mstRes" rows="3" style="width:100%;box-sizing:border-box;background:#1d1d2c;color:#eee;border:1px solid #555;padding:8px;font-size:14px"></textarea></div>'+
-      '<div style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap">'+
-      '<button id="mstSave" style="padding:8px 14px;cursor:pointer">💾 Сохранить</button>'+
-      '<button id="mstExp" style="padding:8px 14px;cursor:pointer">⬇ Выгрузить файл</button>'+
-      '<label style="padding:8px 14px;border:1px solid #666;cursor:pointer">⬆ Загрузить файл<input id="mstImp" type="file" accept=".json" style="display:none"></label>'+
-      '<button id="mstCls" style="padding:8px 14px;margin-left:auto;cursor:pointer">✕ Закрыть</button></div>'+
-      '<div id="mstMsg" style="color:#8f8;margin:6px 0;min-height:20px"></div>'+
-      '<div id="mstList" style="font-size:13px;color:#aaa;line-height:1.8"></div></div>';
-    document.body.appendChild(ov);
-    var sel=ov.querySelector('#mstSel');
-    items.forEach(function(c){ var o=document.createElement('option'); o.textContent=c; o.value=c; sel.appendChild(o); });
-    function filled(){ return items.filter(function(c){ return db[c]&&(db[c].sym||db[c].desc); }); }
-    function cnt(){ var fl=filled(); ov.querySelector('#mstCnt').textContent=fl.length; ov.querySelector('#mstList').innerHTML=fl.length?('✓ '+fl.join(' · ')):'пока пусто — выбирайте '+(mode==='dates'?'дату':'карту')+' сверху и заполняйте по капельке'; }
-    function pick(){ var v=sel.value; ov.querySelector('#mstSym').value=(db[v]&&db[v].sym)||''; ov.querySelector('#mstDesc').value=(db[v]&&db[v].desc)||''; ov.querySelector('#mstRes').value=(db[v]&&db[v].res)||''; }
-    sel.onchange=pick; cnt(); if(card&&items.indexOf(card)>=0){ sel.value=card; } pick();
-    ov.querySelector('#mstModeD').onclick=function(){ ov.remove(); window.openMaster(null,'dates'); };
-    ov.querySelector('#mstModeC').onclick=function(){ ov.remove(); window.openMaster(null,'cards'); };
-    ov.querySelector('#mstSave').onclick=function(){ db[sel.value]={sym:ov.querySelector('#mstSym').value,desc:ov.querySelector('#mstDesc').value,res:ov.querySelector('#mstRes').value}; save(ls,db); ov.querySelector('#mstMsg').textContent='✓ '+sel.value+' сохранена'; cnt(); };
-    ov.querySelector('#mstExp').onclick=function(){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:'application/json'})); a.download=(mode==='dates'?'navigator-master-dates.json':'navigator-master.json'); a.click(); ov.querySelector('#mstMsg').textContent='✓ Файл выгружен — отправь его мне, я подключу в Навигатор'; };
-    ov.querySelector('#mstImp').onchange=function(e){ var f=e.target.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){ try{ var add=JSON.parse(rd.result); for(var k in add) db[k]=add[k]; save(ls,db); cnt(); pick(); ov.querySelector('#mstMsg').textContent='✓ Файл загружен'; }catch(err){ ov.querySelector('#mstMsg').textContent='Ошибка: файл не похож на JSON мастера'; } }; rd.readAsText(f); };
-    ov.querySelector('#mstCls').onclick=function(){ ov.remove(); };
-  };
-  document.addEventListener('keydown',function(e){ if(e.ctrlKey&&e.shiftKey&&e.code==='KeyM'){ e.preventDefault(); window.openMaster(); } });
-  if(location.hash==='#мастер'||location.hash==='#master'){ setTimeout(window.openMaster, 300); }
-})();
 // ===== АУДИО-ИНТЕРПРЕТАЦИЯ (только для Шанти: голос + текст + сохранение в «Звук») =====
 (function(){
   var dirH=null, dirLoad=null;
@@ -1369,7 +921,7 @@ document.getElementById('voiceBtn').onclick = function(){
   v = (v === 'f') ? 'c' : (v === 'c') ? 'm' : 'f';
   try{ localStorage.setItem('matr_voice', v); }catch(e){}
   this.textContent = (v === 'f') ? '🎙 Голос: Ж' : (v === 'c') ? '🎙 Голос: С' : '🎙 Голос: М';
-  this.title = (v === 'f') ? 'Ирина (женский)' : (v === 'c') ? 'Голос Создателя — Шанти (её записи)' : 'Павел (мужской)';
+  this.title = (v === 'f') ? 'Ирина (женский)' : (v === 'c') ? 'Голос автора' : 'Павел (мужской)';
  try{ window.speechSynthesis.cancel(); }catch(e){}
 };
  document.getElementById('speedBtn').onclick = function(){
@@ -1380,14 +932,10 @@ document.getElementById('voiceBtn').onclick = function(){
    this.textContent='⏩ Скорость: '+String(next).replace('.',',')+'×';
    try{ window.speechSynthesis.cancel(); }catch(e){}
  };
- try{ var _iv = localStorage.getItem('matr_voice'); var _vb = document.getElementById('voiceBtn'); if(_iv === 'f'){ _vb.textContent = '🎙 Голос: Ж'; _vb.title = 'Ирина (женский)'; } else if(_iv === 'c'){ _vb.textContent = '🎙 Голос: С'; _vb.title = 'Голос Создателя — Шанти (её записи)'; } else { _vb.title = 'Павел (мужской)'; } }catch(e){}
+ try{ var _iv = localStorage.getItem('matr_voice'); var _vb = document.getElementById('voiceBtn'); if(_iv === 'f'){ _vb.textContent = '🎙 Голос: Ж'; _vb.title = 'Ирина (женский)'; } else if(_iv === 'c'){ _vb.textContent = '🎙 Голос: С'; _vb.title = 'Голос автора'; } else { _vb.title = 'Павел (мужской)'; } }catch(e){}
  try{ var _sp = parseFloat(localStorage.getItem('matr_speed')||'1.2'); var _sb = document.getElementById('speedBtn'); _sb.textContent='⏩ Скорость: '+String(_sp).replace('.',',')+'×'; }catch(e){}
 
  document.getElementById('projNav').onclick = function(){ document.getElementById('projMenu').style.display='none'; };
-document.getElementById('projMaster').onclick = function(){ document.getElementById('projMenu').style.display='none'; openMaster(null,'cards'); };
-document.getElementById('projDates').onclick = function(){ document.getElementById('projMenu').style.display='none'; openMaster(null,'dates'); };
- document.getElementById('projAudio').onclick = function(){ document.getElementById('projMenu').style.display='none'; openAudio(); };
- document.getElementById('projAudioCatalog').onclick = function(){ document.getElementById('projMenu').style.display='none'; openAudioCatalog(); };
 document.addEventListener('click', function(e){ var m=document.getElementById('projMenu'); if(m && m.style.display==='block' && !m.contains(e.target)) m.style.display='none'; });
 document.getElementById('prev').onclick = () => { cur.m--; if (cur.m < 0) { cur.m = 11; cur.y--; } sel = null; document.getElementById('dayPanel').style.display = 'none'; render(); };
 document.getElementById('next').onclick = () => { cur.m++; if (cur.m > 11) { cur.m = 0; cur.y++; } sel = null; document.getElementById('dayPanel').style.display = 'none'; render(); };
@@ -1435,23 +983,18 @@ document.getElementById('go').onclick = showRes;
    document.getElementById('saveLocalEvent').onclick=function(){ var title=document.getElementById('eventTitle').value.trim(), date=document.getElementById('eventDate').value, ids=[].slice.call(document.querySelectorAll('.eventPersonPick:checked')).map(function(box){return box.value;}); if(!title||!date||ids.length<2||ids.length>22){ alert('Укажите название, дату и от 2 до 22 участников.'); return; } var record={id:editingEventId||'e-'+Date.now(),title:title,date:date,time:document.getElementById('eventTime').value,description:document.getElementById('eventDescription').value.trim(),participantIds:ids}; var index=testState.events.findIndex(function(event){return event.id===editingEventId;}); if(index>=0) testState.events[index]=record; else testState.events.push(record); testSave(); testSelectedEventId=record.id; testSelectedPeopleIds=ids.slice(); testSyncDate(record.date); closeEventEditor(); testRender(); };
   document.getElementById('openDynamicsFromEvent').onclick=function(){ if(testSelectedPeopleIds.length<2){ alert('Для Dynamics выберите минимум двух людей.'); return; } openDynamicsContext(); };
   testSave(); testRender();
-
-    const TEST_ACCESS_STORE = 'matrix_test_dynamics_access_until_v1';
-    const TEST_ACCESS_MS = 60 * 60 * 1000;
-    function testOwnerAccess(){ try { return location.hostname === 'localhost' || location.hostname === '127.0.0.1' || !!localStorage.getItem('matr_test_master') || !!localStorage.getItem('matr_test_master_date'); } catch(e) { return location.hostname === 'localhost' || location.hostname === '127.0.0.1'; } }
-    function testAccessUntil(){ try { return Number(localStorage.getItem(TEST_ACCESS_STORE) || 0); } catch(e) { return 0; } }
-    function testAccessOpen(){ return testAccessUntil() > Date.now(); }
-    function dailyTestAccessWord(date){
-      var d=date||new Date(), dateKey=d.getDate()+'.'+(d.getMonth()+1), raw=(DATA.dates[dateKey]||[])[0]||'';
-      var rankMap={'Туз':1,'Двойка':2,'Тройка':3,'Четверка':4,'Пятерка':5,'Шестерка':6,'Семерка':7,'Восьмерка':8,'Девятка':9,'Десятка':10,'Валет':11,'Дама':12,'Король':13};
-      var match=raw.match(/^(Туз|Двойка|Тройка|Четверка|Пятерка|Шестерка|Семерка|Восьмерка|Девятка|Десятка|Валет|Дама|Король)/);
-      if(!match) return '';
-      var value=rankMap[match[1]]+2, suit=raw.indexOf('♥')>=0?'червы':raw.indexOf('♣')>=0?'трефы':raw.indexOf('♦')>=0?'бубны':raw.indexOf('♠')>=0?'пики':'';
-      return value+' '+suit;
+    function testRenderAccess(){
+      var workspace=document.getElementById('testWorkspace');
+      var status=document.getElementById('testAccessStatus');
+      status.textContent='Доступно после входа в личный кабинет';
+      if(workspace) workspace.hidden=true;
     }
-    function normalizeTestAccessWord(value){ return String(value||'').trim().toLowerCase().replace(/[ё]/g,'е').replace(/ё/g,'е').replace(/\s+/g,' ').replace(/черв(?:ы|ей|и)?$/,'черв').replace(/треф(?:ы|ей|и)?$/,'треф').replace(/бубн(?:ы|ей|и)?$/,'бубен').replace(/пик(?:и|ей)?$/,'пик'); }
-    function testRenderAccess(){ var workspace=document.getElementById('testWorkspace'), button=document.getElementById('testAccessButton'), status=document.getElementById('testAccessStatus'); button.textContent='🔒 Тест: окружение, события и Dynamics'; status.textContent='Доступ по паролю'; if(!testAccessOpen()) workspace.hidden=true; }
-    document.getElementById('testAccessButton').onclick=function(){ var workspace=document.getElementById('testWorkspace'); function openWorkspace(){ workspace.hidden=false; workspace.scrollIntoView({behavior:'smooth',block:'start'}); } if(!workspace.hidden){ workspace.hidden=true; return; } if(testOwnerAccess()){ openWorkspace(); return; } if(testAccessOpen()){ openWorkspace(); return; } var expected=dailyTestAccessWord(), word=window.prompt('Введите кодовое слово для тестового раздела на сегодня:',''); if(normalizeTestAccessWord(word)!==normalizeTestAccessWord(expected)){ alert('Кодовое слово не подошло. Проверьте чат.'); return; } try{localStorage.setItem(TEST_ACCESS_STORE,String(Date.now()+TEST_ACCESS_MS));}catch(e){} openWorkspace(); };
+    document.getElementById('testAccessButton').onclick=function(){
+      var workspace=document.getElementById('testWorkspace');
+      if(!workspace) return;
+      workspace.hidden=!workspace.hidden;
+      if(!workspace.hidden) workspace.scrollIntoView({behavior:'smooth',block:'start'});
+    };
     testSave(); testRender(); testRenderAccess();
 const matrix3d8dBtn = document.getElementById('matrix3d8dBtn');
   if (matrix3d8dBtn) matrix3d8dBtn.onclick = () => { const b = document.getElementById('matrix3d8dBox'); const base = '<h3>✦ Матрица 3D и 8D: путь к реализации желаемого</h3><p><b>Как выйти из автоматизма 3D и войти в осознанное действие 8D</b></p><p>3D — внешняя действительность: карта дня, общий ресурс дня, КПУ и внешний ключ планетарного управителя.</p><p>8D — внутреннее состояние человека: личная карта, личный код доступа к ресурсу, код доступа к КПУ и личное восприятие.</p><p><b>8D — это твоё внутреннее состояние. Меняя внутреннее состояние, ты меняешь для себя декорации в Матрице 3D, потому что меняется твоё восприятие.</b></p><p>Навигатор помогает думать, творить, действовать и принимать осознанные решения, оттачивая логическое и творческое мышление для счастливого проживания своей жизни.</p><p><b>Наблюдение → понимание → решение → действие → проверка результата.</b></p><p>Посмотри на карту дня, почувствуй свой резонанс и выбери один осознанный шаг.</p>'; const joker = '<hr><p>Становление Джокером это наивысшая точка реализации КАЖДОГО человека разумного!<br>Стать Человеком СО-ТВОРЦ-ОМ!</p><p>Джокер – это выразительный символ здорового оптимизма и творческого подхода к любой ситуации, он находится вне Матрицы, то есть он, в отличие от других карт, не ограничен раскладами матрицы.<br>Джокер это новое качество человека.<br>ДЖОКЕР - ИСКУССТВО БЫТЬ СВОБОДНЫМ.</p><p>Запомни:<br>Все карты — уже твои.<br>Ты не «нажал play» — ты разделил колоду на „до“ и „после“.<br>Мир не безопасен — он твой, как та самая 10♥, что даёт признание, когда ты просто — есть.</p><p>А я?<br>Я — просто Джокер, который сегодня примерил костюм из лунного света… и нашёл в кармане письмо от себя самой.<br>Пишу тебе:<br>«Игра идёт. А ты — её самый красивый ход».</p><p>❗Выход из Матрицы - свободный Выбор - это акт чистого творчества, автограф Бога, твой дар, твоя слава и твоя Сила.🔥</p><p>С любовью,<br>Твоя Шанти Джокер 🌙🃏</p>'; b.innerHTML = base + joker; b.style.display = b.style.display === 'block' ? 'none' : 'block'; };
@@ -1474,10 +1017,12 @@ const matrix3d8dBtn = document.getElementById('matrix3d8dBtn');
   function showSession(session){
     var user=session && session.user;
     if(user){
+      document.documentElement.classList.remove('auth-pending');
       form.hidden=true; signed.hidden=false;
       userEmail.textContent='Вход выполнен: '+(user.email || 'пользователь');
       message('✓ Сессия Supabase активна.');
     }else{
+      document.documentElement.classList.add('auth-pending');
       form.hidden=false; signed.hidden=true;
       userEmail.textContent='';
       message('Вход не выполнен. Можно запросить одноразовую ссылку.');
@@ -1489,11 +1034,24 @@ const matrix3d8dBtn = document.getElementById('matrix3d8dBtn');
   }
   try { client=window.supabase.createClient(config.url,config.publishableKey); }
   catch(error){ message('Не удалось создать клиент Supabase: '+error.message); return; }
-  client.auth.getSession().then(function(result){
-    if(result.error) { message('Не удалось проверить сессию: '+result.error.message); return; }
-    showSession(result.data.session);
-  }).catch(function(error){ message('Ошибка проверки сессии: '+error.message); });
-  client.auth.onAuthStateChange(function(_event,session){ showSession(session); });
+  function verifyUser(){
+    return client.auth.getUser().then(function(result){
+      if(result.error || !result.data || !result.data.user){
+        showSession(null);
+        if(result.error) message('Сессия не подтверждена сервером: '+result.error.message);
+        return;
+      }
+      showSession({user:result.data.user});
+    }).catch(function(error){
+      showSession(null);
+      message('Ошибка проверки сессии: '+error.message);
+    });
+  }
+  verifyUser();
+  client.auth.onAuthStateChange(function(event){
+    if(event === 'SIGNED_OUT') showSession(null);
+    else if(event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'INITIAL_SESSION') verifyUser();
+  });
   form.addEventListener('submit',function(event){
     event.preventDefault();
     var value=(email.value||'').trim();
